@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<!-- Define que este documento es HTML5 -->
+<html lang="es">
+<head>
+  <!-- Define la codificación de caracteres para que funcionen tildes y la letra ñ -->
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte correctamente a celulares, tablets y monitores -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>NAIRB GAMES - Portal Gamer & Consolas</title>
+  
+  <!-- Importamos fuentes modernas de Google Fonts estilo consola/gamer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE COLOR Y ESTILO GAMER + NAVIDEÑO
+       Aquí puedes cambiar los colores principales de toda tu página si deseas
+       ========================================================================== */
+    :root {
+      --bg-dark: #070b14;               /* Fondo principal azul muy oscuro */
+      --bg-panel: rgba(13, 21, 38, 0.85); /* Fondo semitransparente de paneles */
+      --bg-card: #10192c;               /* Fondo de las tarjetas de consolas */
+      --neon-blue: #00a8ff;             /* Azul neón brillante estilo PS4/Consola */
+      --neon-cyan: #00f3ff;             /* Cian brillante para resplandores */
+      --neon-glow: rgba(0, 168, 255, 0.55); /* Sombra luminosa azul */
+      --xmas-red: #ff2a55;              /* Rojo navideño neón */
+      --xmas-green: #00e676;            /* Verde navideño / WhatsApp */
+      --xmas-gold: #ffd700;             /* Dorado navideño */
+      --text-main: #ffffff;             /* Color de texto principal blanco */
+      --text-muted: #94a3b8;            /* Color de texto secundario gris azulado */
+      --border-subtle: rgba(255, 255, 255, 0.1); /* Borde sutil de tarjetas */
+    }
+
+    /* Reinicio básico de márgenes y cajas */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Estilos generales del cuerpo de la página */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(0, 114, 255, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(0, 243, 255, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(255, 42, 85, 0.08) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Oculta el portal mientras no esté desbloqueado */
+    body.locked-portal header,
+    body.locked-portal main {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       MODAL DE CLAVE DE ACCESO (INICIO Y DESCARGA DE PROGRAMA)
+       ========================================================================== */
+    .access-gate-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 18, 0.94);
+      backdrop-filter: blur(14px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .access-gate-overlay.active {
+      display: flex;
+    }
+
+    .access-gate-card {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(155deg, rgba(16, 28, 52, 0.96), rgba(8, 14, 28, 0.98));
+      border: 2px solid var(--neon-cyan);
+      border-radius: 22px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 168, 255, 0.35);
+    }
+
+    .access-gate-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .access-gate-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .access-gate-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid rgba(0, 243, 255, 0.4);
+      background: rgba(5, 10, 22, 0.9);
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .access-gate-input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 16px rgba(0, 243, 255, 0.35);
+    }
+
+    .access-gate-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-access-submit {
+      flex: 1;
+      min-width: 160px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: 2px solid #7dd3fc;
+      background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-access-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(0, 243, 255, 0.75);
+    }
+
+    .btn-access-cancel {
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .access-gate-error {
+      margin-top: 14px;
+      min-height: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ff5c7c;
+    }
+
+    /* ==========================================================================
+       2. EFECTO NAVIDEÑO: LUCES LED SUPERIORES Y NIEVE CAYENDO
+       ========================================================================== */
+    .christmas-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+    }
+
+    .light-bulb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      margin-top: -4px;
+      animation: twinkle 1.6s infinite alternate;
+    }
+    .light-bulb:nth-child(4n+1) { background: var(--xmas-red); box-shadow: 0 0 12px var(--xmas-red); animation-delay: 0s; }
+    .light-bulb:nth-child(4n+2) { background: var(--xmas-green); box-shadow: 0 0 12px var(--xmas-green); animation-delay: 0.4s; }
+    .light-bulb:nth-child(4n+3) { background: var(--neon-cyan); box-shadow: 0 0 12px var(--neon-cyan); animation-delay: 0.8s; }
+    .light-bulb:nth-child(4n+4) { background: var(--xmas-gold); box-shadow: 0 0 12px var(--xmas-gold); animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.35; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ==========================================================================
+       3. ENCABEZADO SUPERIOR Y BARRA DE NAVEGACIÓN (ESTILO CONSOLA)
+       ========================================================================== */
+    header {
+      padding: 18px 4% 12px;
+      border-bottom: 1px solid rgba(0, 168, 255, 0.25);
+      background: linear-gradient(180deg, rgba(6, 12, 26, 0.95) 0%, rgba(10, 18, 36, 0.75) 100%);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .brand-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 50%, #00f3ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(0, 168, 255, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .xmas-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--xmas-red), #b91c1c);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 215, 0, 0.6);
+      box-shadow: 0 0 12px rgba(255, 42, 85, 0.5);
+      -webkit-text-fill-color: white;
+    }
+
+    .console-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(0, 168, 255, 0.12);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, rgba(0, 120, 255, 0.45) 0%, rgba(0, 70, 180, 0.35) 100%);
+      border-color: var(--neon-cyan);
+      color: #ffffff;
+      box-shadow: 0 0 22px var(--neon-glow), inset 0 0 14px rgba(0, 243, 255, 0.3);
+    }
+
+    .nav-btn.active svg {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 6px var(--neon-cyan));
+    }
+
+    /* ==========================================================================
+       4. CONTENEDOR PRINCIPAL Y VISTAS DE CADA SECCIÓN
+       ========================================================================== */
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 4% 60px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. SECCIÓN: MENÚ PRINCIPAL
+       ========================================================================== */
+    .hero-program-card {
+      background: linear-gradient(145deg, rgba(16, 28, 52, 0.9), rgba(9, 15, 30, 0.95));
+      border: 2px solid rgba(0, 168, 255, 0.4);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 168, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .program-image-box {
+      width: 100%;
+      max-height: 460px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 243, 255, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      margin-bottom: 22px;
+      position: relative;
+      background: #050811;
+    }
+
+    .program-image-box img {
+      width: 100%;
+      height: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .program-image-box:hover img {
+      transform: scale(1.02);
+    }
+
+    .btn-download-program {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      padding: 16px 42px;
+      border-radius: 14px;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 0 25px rgba(0, 168, 255, 0.65);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-download-program:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 38px rgba(0, 243, 255, 0.9);
+      background: linear-gradient(90deg, #0084ff 0%, #38bdf8 100%);
+    }
+
+    /* ==========================================================================
+       6. SECCIÓN: CONSOLAS
+       ========================================================================== */
+    .consoles-layout {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .console-detail-left {
+      background: linear-gradient(180deg, rgba(15, 26, 48, 0.92) 0%, rgba(9, 15, 30, 0.96) 100%);
+      border: 2px solid rgba(0, 168, 255, 0.45);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 168, 255, 0.2);
+      position: sticky;
+      top: 135px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .console-cover-box {
+      width: 100%;
+      height: 210px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #060b16;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .console-cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+    }
+
+    .console-detail-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(0, 168, 255, 0.5);
+    }
+
+    .console-detail-desc {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      min-height: 85px;
+    }
+
+    .btn-ingresar {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: 2px solid var(--neon-cyan);
+      background: linear-gradient(90deg, #005bea 0%, #00c6fb 100%);
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 0 20px rgba(0, 168, 255, 0.6);
+      transition: all 0.25s ease;
+    }
+
+    .btn-ingresar:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 32px rgba(0, 243, 255, 0.9);
+    }
+
+    .consoles-grid-right {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .console-tile {
+      background: linear-gradient(145deg, #111b30, #0a1120);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      height: 92px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .console-tile:hover {
+      border-color: rgba(0, 168, 255, 0.6);
+      transform: translateY(-3px);
+      background: linear-gradient(145deg, #162440, #0d1629);
+    }
+
+    .console-tile.selected {
+      background: linear-gradient(180deg, rgba(0, 114, 255, 0.5) 0%, rgba(0, 55, 140, 0.45) 100%);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 22px var(--neon-glow), inset 0 0 12px rgba(0, 243, 255, 0.35);
+      transform: scale(1.03);
+    }
+
+    .console-tile-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .console-tile-sub {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       7. VISTA INTERNA: CATÁLOGO DE JUEGOS
+       ========================================================================== */
+    .games-catalog-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .games-catalog-view.active {
+      display: block;
+    }
+
+    .catalog-header-banner {
+      background: rgba(15, 24, 44, 0.88);
+      border: 1px solid rgba(0, 168, 255, 0.35);
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .catalog-console-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .catalog-console-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--neon-blue);
+    }
+
+    .catalog-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(0, 168, 255, 0.18);
+      color: #38bdf8;
+      border: 1px solid rgba(0, 168, 255, 0.3);
+    }
+
+    .btn-back-consoles {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back-consoles:hover {
+      background: rgba(0, 168, 255, 0.25);
+      border-color: var(--neon-cyan);
+    }
+
+    .selected-game-showcase {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(13, 22, 42, 0.9) 0%, rgba(7, 12, 24, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .game-hero-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .game-hero-desc {
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .game-hero-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    .game-hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-download-game {
+      background: linear-gradient(90deg, #0072ff 0%, #00a8ff 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 0 22px rgba(0, 140, 255, 0.65);
+      border: 1px solid #7dd3fc;
+      transition: all 0.25s ease;
+    }
+
+    .btn-download-game:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0, 243, 255, 0.9);
+    }
+
+    .game-preview-media {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 12px;
+    }
+
+    .preview-card {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 220px;
+      border: 2px solid rgba(0, 243, 255, 0.35);
+      position: relative;
+      background: #050914;
+    }
+
+    .preview-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #38bdf8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .library-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 18px;
+    }
+
+    .game-card {
+      background: #0d1526;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 168, 255, 0.6);
+    }
+
+    .game-card.active-game {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 22px var(--neon-glow);
+    }
+
+    .game-card-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .game-card-info {
+      padding: 12px;
+      background: linear-gradient(180deg, rgba(13, 21, 38, 0.95), #080d18);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .game-card-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .game-card-size {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       8. OTRAS SECCIONES: VIDEOS DE GUÍA, ÚLTIMAS ACTUALIZACIONES Y CONTACTO
+       ========================================================================== */
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(0, 168, 255, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform 0.25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-cyan);
+    }
+
+    .video-frame {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      border: none;
+      margin-bottom: 12px;
+      background: #000;
+    }
+
+    .contact-box {
+      max-width: 650px;
+      margin: 20px auto;
+      background: linear-gradient(145deg, rgba(15, 27, 50, 0.92), rgba(9, 16, 30, 0.96));
+      border: 2px solid rgba(0, 230, 118, 0.45);
+      border-radius: 22px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 230, 118, 0.2);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+      background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 16px 34px;
+      border-radius: 14px;
+      border: 2px solid #86efac;
+      box-shadow: 0 0 25px rgba(34, 197, 94, 0.55);
+      transition: all 0.25s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 35px rgba(34, 197, 94, 0.85);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE (ADAPTACIÓN A CELULARES Y TABLETS)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .consoles-layout {
+        grid-template-columns: 1fr;
+      }
+      .console-detail-left {
+        position: static;
+      }
+      .selected-game-showcase {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="locked-portal">
+
+  <!-- ========================================================================
+       VENTANA DE CLAVE DE ACCESO (INICIO Y DESCARGA DE PROGRAMA)
+       ======================================================================== -->
+  <div id="access-gate-modal" class="access-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="access-gate-title">
+    <div class="access-gate-card">
+      <h2 id="access-gate-title" class="access-gate-title">🔐 CLAVE DE ACCESO</h2>
+      <p id="access-gate-desc" class="access-gate-desc">
+        Ingresa tu clave de acceso para desbloquear NAIRB GAMES en este navegador.
+      </p>
+      <input
+        type="text"
+        id="access-code-input"
+        class="access-gate-input"
+        placeholder="EJ. XLXL-0000-SIN1"
+        autocomplete="off"
+      />
+      <div class="access-gate-actions">
+        <button type="button" id="btn-confirm-access" class="btn-access-submit">VALIDAR CLAVE</button>
+        <button type="button" id="btn-cancel-access" class="btn-access-cancel" style="display: none;">CANCELAR</button>
+      </div>
+      <div id="access-gate-error" class="access-gate-error"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       EFECTO NAVIDEÑO: Tira de luces LED de colores en el borde superior
+       ======================================================================== -->
+  <div class="christmas-lights" aria-hidden="true">
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+    <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+  </div>
+
+  <!-- ========================================================================
+       EFECTO NAVIDEÑO: Canvas donde caerán los copos de nieve suavemente
+       ======================================================================== -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- ========================================================================
+       ENCABEZADO SUPERIOR DE NAIRB GAMES
+       ======================================================================== -->
+  <header>
+    <div class="top-status-bar">
+      <div class="brand-logo">
+        NAIRB GAMES
+        <span class="xmas-badge">❄️ EDICIÓN NAVIDAD</span>
+      </div>
+
+      <div class="console-status-icons">
+        <div class="status-pill" title="Conexión Online">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f3ff" stroke-width="2.2">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+          </svg>
+        </div>
+        <div class="status-pill" title="Controles Activos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2.2">
+            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+            <line x1="6" y1="12" x2="10" y2="12"></line>
+            <line x1="8" y1="10" x2="8" y2="14"></line>
+            <circle cx="15" cy="11" r="1"></circle>
+            <circle cx="18" cy="13" r="1"></circle>
+          </svg>
+          <span>2</span>
+        </div>
+        <div class="status-pill" id="live-clock">20:00</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="cambiarPestana('menu-principal', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Menú Principal</span>
+      </button>
+
+      <button class="nav-btn" onclick="cambiarPestana('videos-guia', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Videos de Guía</span>
+      </button>
+
+      <button class="nav-btn" onclick="cambiarPestana('consolas', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>Consolas</span>
+      </button>
+
+      <button class="nav-btn" onclick="cambiarPestana('actualizaciones', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Últimas Actualizaciones</span>
+      </button>
+
+      <button class="nav-btn" onclick="cambiarPestana('contacto', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Contacto</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL DE LA PÁGINA
+       ======================================================================== -->
+  <main>
+
+    <!-- VISTA 1: MENÚ PRINCIPAL -->
+    <section id="menu-principal" class="section-view active">
+      <div class="hero-program-card">
+        <div class="program-image-box">
+          <img 
+            src="img/fprincipal.jpg" 
+            alt="Programa Principal NAIRB GAMES"
+          >
+        </div>
+        <a 
+          id="btn-descargar-programa-principal"
+          href="https://uploadnow.io/es/share?utm_source=Dg0jT16" 
+          target="_blank" 
+          class="btn-download-program"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          DESCARGAR PROGRAMA
+        </a>
+      </div>
+    </section>
+
+    <!-- VISTA 2: VIDEOS DE GUÍA -->
+    <section id="videos-guia" class="section-view">
+      <h2 class="section-title">🎬 Videos de Guía e Instalación</h2>
+      <div class="cards-grid-3">
+        <div class="info-card">
+          <iframe class="video-frame" src="https://www.youtube.com/embed/wJWVidQYqsk" allowfullscreen></iframe>
+          <h3>Cómo descargar y ejecutar el programa</h3>
+          <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.9rem;">
+            Guía paso a paso para descargar tu programa de la manera correcta y su ejecucion sin errores.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <iframe class="video-frame" src="https://www.youtube.com/embed/ueERvSN70CY" allowfullscreen></iframe>
+          <h3>Carga de los juegos de las diferentes consolas</h3>
+          <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.9rem;">
+            Aprende a descagar los diferentes juegos de tu consola favorita al emulador.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <iframe class="video-frame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          <h3>Solución de errores comunes</h3>
+          <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.9rem;">
+            Todo lo que necesitas para que los juegos funcionen al 100%.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: CONSOLAS -->
+    <section id="consolas" class="section-view">
+      <div id="selector-consolas-container" class="consoles-layout">
+        <aside class="console-detail-left">
+          <div class="console-cover-box">
+            <img id="detalle-consola-img" src="" alt="Portada Consola">
+          </div>
+          <h2 id="detalle-consola-titulo" class="console-detail-title">PlayStation 4</h2>
+          <p id="detalle-consola-desc" class="console-detail-desc">
+            Descripción de la consola seleccionada.
+          </p>
+          <button class="btn-ingresar" onclick="ingresarCatalogoJuegos()">
+            <span>▶</span> INGRESAR
+          </button>
+        </aside>
+
+        <div id="grid-consolas-derecha" class="consoles-grid-right"></div>
+      </div>
+
+      <div id="catalogo-juegos-container" class="games-catalog-view">
+        <div class="catalog-header-banner">
+          <div class="catalog-console-info">
+            <img id="cat-consola-thumb" class="catalog-console-thumb" src="" alt="Consola">
+            <div>
+              <h2 id="cat-consola-nombre" style="font-size: 1.3rem;">Consola</h2>
+              <p id="cat-consola-sub" style="color: var(--text-muted); font-size: 0.85rem;">Catálogo optimizado disponible para descarga directa.</p>
+              <div class="catalog-tags">
+                <span class="tag-pill">Formato Digital</span>
+                <span class="tag-pill">Descarga Directa</span>
+                <span class="tag-pill">NAIRB GAMES Verificado</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-back-consoles" onclick="volverAConsolas()">
+            ← Volver a Consolas
+          </button>
+        </div>
+
+        <div class="selected-game-showcase">
+          <div>
+            <h1 id="juego-activo-titulo" class="game-hero-title">Nombre del Juego</h1>
+            <p id="juego-activo-desc" class="game-hero-desc">Descripción del juego...</p>
+            
+            <div class="game-hero-meta">
+              <span>📦 Tamaño: <strong id="juego-activo-peso" style="color: #fff;">0 GB</strong></span>
+              <span>🎮 Plataforma: <strong id="juego-activo-plataforma" style="color: #38bdf8;">Consola</strong></span>
+            </div>
+
+            <div id="juego-activo-botones" class="game-hero-actions"></div>
+          </div>
+
+          <div class="game-preview-media">
+            <div class="preview-card">
+              <span class="preview-badge">🖼 Vista previa</span>
+              <img id="juego-activo-preview1" src="" alt="Vista previa 1">
+            </div>
+            <div class="preview-card">
+              <img id="juego-activo-preview2" src="" alt="Portada del juego">
+            </div>
+          </div>
+        </div>
+
+        <div class="library-header">
+          <h3 style="display: flex; align-items: center; gap: 8px;">
+            📚 Biblioteca de juegos disponibles
+          </h3>
+          <span id="contador-juegos" style="color: var(--text-muted); font-size: 0.9rem;">0 juegos disponibles</span>
+        </div>
+
+        <div id="grid-juegos-disponibles" class="library-grid"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: ÚLTIMAS ACTUALIZACIONES -->
+    <section id="actualizaciones" class="section-view">
+      <h2 class="section-title">🚀 Últimas Actualizaciones de NAIRB GAMES</h2>
+      <div class="cards-grid-3">
+        <div class="info-card">
+          <img src="https://m.media-amazon.com/images/M/MV5BNzYxYTQ1ZWMtMmNmZC00MjcyLTk2ZTgtZjg3ZmNhYmUyYTY1XkEyXkFqcGc@._V1_.jpg" alt="Tekken Tag Tournament 2" class="card-cover">
+          <div class="card-body">
+            <div>
+              <span class="tag-pill" style="margin-bottom: 10px; display: inline-block;">🎄 Especial Navidad 2026</span>
+            </div>
+            <h3>Tekken Tag Tournament 2</h3>
+            <p class="card-desc">
+              Videojuego de lucha en 3D desarrollado y publicado por Namco Bandai.
+            </p>
+            <div class="download-group">
+              <a href="AQUI_LINK_DESCARGA_1" target="_blank" rel="noopener noreferrer" class="btn-download">
+                ⬇️ Descargar
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <img src="https://m.media-amazon.com/images/M/MV5BNDdjMjdiYjQtZDQwYS00ZmMyLWE0ZjAtYzI5NjFjY2RmYmQxXkEyXkFqcGc@._V1_.jpg" alt="Left 4 Dead 1 / 2 Online" class="card-cover">
+          <div class="card-body">
+            <div>
+              <span class="tag-pill" style="margin-bottom: 10px; display: inline-block;">⚡ Última Actualización</span>
+            </div>
+            <h3>Left 4 Dead 1 / 2 Online </h3>
+            <p class="card-desc">
+              Elige tu servidor preferido para descargar la última versión.
+            </p>
+            <div class="download-group">
+              <a href="AQUI_LINK_DESCARGA_2A" target="_blank" rel="noopener noreferrer" class="btn-download">
+                ⬇️ Descargar Prt 1
+              </a>
+              <a href="AQUI_LINK_DESCARGA_2B" target="_blank" rel="noopener noreferrer" class="btn-download alt-1">
+                ⬇️ Descargar Prt 2
+              </a>
+              <a href="AQUI_LINK_DESCARGA_2C" target="_blank" rel="noopener noreferrer" class="btn-download alt-2">
+                ⬇️ Descargar Prt 3
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: CONTACTO -->
+    <section id="contacto" class="section-view">
+      <div class="contact-box">
+        <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.8rem; margin-bottom: 12px;">
+          💬 Comunidad Oficial NAIRB GAMES
+        </h2>
+        <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.6;">
+          ¿Buscas algún juego en específico, necesitas ayuda con una descarga o quieres enterarte antes que nadie de los nuevos aportes? Únete a nuestro grupo oficial de WhatsApp.
+        </p>
+        <a 
+          href="https://chat.whatsapp.com/EAsJJzFaMXA6XixpPMctu1?s=sh&p=a&iam=2" 
+          target="_blank" 
+          class="btn-whatsapp"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          UNIRSE AL GRUPO DE WHATSAPP
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       CÓDIGO JAVASCRIPT: ACCESO, BASE DE DATOS DE CONSOLAS Y EFECTOS VISUALES
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       0. SISTEMA DE CLAVES DE ACCESO (PUEDES AGREGAR MÁS CLAVES AQUÍ)
+       ======================================================================== */
+    const CLAVES_VALIDAS = [
+      'NAIRB-2025-SSL1',
+      'NAIRB-2025-MLA2',
+      'NAIRB-2025-BHS3',
+      'NAIRB-2025-HNS4',
+      'NAIRB-2025-BAS5',
+      'NAIRB-2025-RBC6',
+      'NAIRB-2025-AAC7',
+      'NAIRB-2025-JFL8',
+      'NAIRB-2025-BMA9',
+      'NAIRB-2025-RRC1',
+      'JESSY-2025-JHON',
+      'MYLFD-2025-LI20',
+      'NASTR-1925-HNS1',
+      'IRBHG-2257-BAS2',
+      'CSAAS-2488-RBC3',
+      'NAIRB-2143-AAC4',
+      'NAIRB-1569-JFL5',
+      'AIBNV-4863-BMA6',
+      'NAIRB-1025-RRC7',
+      'MELOD-5025-LIP8',
+      'JQWEZ-5525-JON9'
+      // Agrega nuevas claves aquí abajo separadas por coma, por ejemplo:
+      // 'NAIRB-2026-NUEVA1'
+    ];
+
+    /* Si configuras una URL de Firebase Realtime Database (ej. "https://tu-proyecto.firebaseio.com"),
+       el sistema vinculará cada clave al primer dispositivo que la use y bloqueará a un segundo dispositivo.
+       Si se deja vacío "", funciona en modo local en el navegador actual. */
+    const FIREBASE_DB_URL = "";
+
+    const STORAGE_KEY_CLAVE = "nairb_clave_activa";
+    const STORAGE_KEY_DEVICE = "nairb_device_id";
+
+    let modoModalActual = "entrada"; // "entrada" | "descarga_programa"
+    let urlPendienteDescarga = "";
+
+    function obtenerDeviceId() {
+      let id = localStorage.getItem(STORAGE_KEY_DEVICE);
+      if (!id) {
+        id = "dev_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+        localStorage.setItem(STORAGE_KEY_DEVICE, id);
+      }
+      return id;
+    }
+
+    function esClaveValida(clave) {
+      const normalizada = (clave || "").trim().toUpperCase();
+      return CLAVES_VALIDAS.map(c => c.toUpperCase()).includes(normalizada) ? normalizada : null;
+    }
+
+    async function reclamarOVerificarDispositivo(clave) {
+      const deviceId = obtenerDeviceId();
+
+      // Validación local en este navegador
+      const registroLocal = JSON.parse(localStorage.getItem("nairb_lock_" + clave) || "null");
+      if (registroLocal && registroLocal.deviceId !== deviceId) {
+        return { ok: false, reason: "Esta clave ya fue utilizada en otro dispositivo." };
+      }
+      if (!registroLocal) {
+        localStorage.setItem("nairb_lock_" + clave, JSON.stringify({ deviceId, fecha: Date.now() }));
+      }
+
+      // Validación global entre dispositivos si FIREBASE_DB_URL está configurada
+      if (FIREBASE_DB_URL) {
+        const base = FIREBASE_DB_URL.replace(/\/$/, "");
+        const endpoint = `${base}/claves/${encodeURIComponent(clave)}.json`;
+        const resGet = await fetch(endpoint);
+        const actual = await resGet.json();
+
+        if (actual && actual.deviceId && actual.deviceId !== deviceId) {
+          return { ok: false, reason: "Acceso bloqueado: esta clave ya está vinculada a otro dispositivo." };
+        }
+
+        if (!actual) {
+          await fetch(endpoint, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ deviceId, usadoEn: new Date().toISOString() })
+          });
+        }
+      }
+
+      return { ok: true };
+    }
+
+    function abrirModalClave(modo, urlDescarga = "") {
+      modoModalActual = modo;
+      urlPendienteDescarga = urlDescarga;
+
+      const modal = document.getElementById("access-gate-modal");
+      const title = document.getElementById("access-gate-title");
+      const desc = document.getElementById("access-gate-desc");
+      const input = document.getElementById("access-code-input");
+      const errorEl = document.getElementById("access-gate-error");
+      const btnCancel = document.getElementById("btn-cancel-access");
+
+      errorEl.textContent = "";
+      input.value = "";
+
+      if (modo === "descarga_programa") {
+        title.textContent = "⬇️ VERIFICAR CLAVE PARA DESCARGA";
+        desc.textContent = "Introduce tu clave de acceso para iniciar la descarga del programa principal.";
+        btnCancel.style.display = "inline-block";
+      } else {
+        title.textContent = "🔐 CLAVE DE ACCESO NAIRB GAMES";
+        desc.textContent = "Ingresa tu clave de acceso para ver el contenido de la página en este navegador.";
+        btnCancel.style.display = "none";
+      }
+
+      modal.classList.add("active");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function cerrarModalClave() {
+      document.getElementById("access-gate-modal").classList.remove("active");
+      document.getElementById("access-gate-error").textContent = "";
+    }
+
+    async function procesarValidacionClave() {
+      const input = document.getElementById("access-code-input");
+      const errorEl = document.getElementById("access-gate-error");
+      const claveValida = esClaveValida(input.value);
+
+      if (!claveValida) {
+        errorEl.textContent = "Clave incorrecta. Verifica tu código e inténtalo de nuevo.";
+        return;
+      }
+
+      errorEl.textContent = "Verificando clave...";
+      const estado = await reclamarOVerificarDispositivo(claveValida);
+
+      if (!estado.ok) {
+        errorEl.textContent = estado.reason;
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEY_CLAVE, claveValida);
+      document.body.classList.remove("locked-portal");
+      cerrarModalClave();
+
+      if (modoModalActual === "descarga_programa" && urlPendienteDescarga) {
+        window.open(urlPendienteDescarga, "_blank", "noopener,noreferrer");
+        urlPendienteDescarga = "";
+      }
+    }
+
+    function inicializarControlAcceso() {
+      const btnConfirm = document.getElementById("btn-confirm-access");
+      const btnCancel = document.getElementById("btn-cancel-access");
+      const input = document.getElementById("access-code-input");
+      const btnPrograma = document.getElementById("btn-descargar-programa-principal");
+
+      btnConfirm.addEventListener("click", procesarValidacionClave);
+      btnCancel.addEventListener("click", cerrarModalClave);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") procesarValidacionClave();
+      });
+
+      if (btnPrograma) {
+        btnPrograma.addEventListener("click", (e) => {
+          e.preventDefault();
+          abrirModalClave("descarga_programa", btnPrograma.getAttribute("href"));
+        });
+      }
+
+      const claveGuardada = localStorage.getItem(STORAGE_KEY_CLAVE);
+      if (claveGuardada && esClaveValida(claveGuardada)) {
+        document.body.classList.remove("locked-portal");
+      } else {
+        document.body.classList.add("locked-portal");
+        abrirModalClave("entrada");
+      }
+    }
+
+    /* ========================================================================
+       1. BASE DE DATOS DE CONSOLAS Y JUEGOS
+       ======================================================================== */
+    const datosConsolas = [
+      {
+        id: "ps5",
+        nombre: "PlayStation 5",
+        logoCorto: "PS5",
+        subtitulo: "PlayStation 5",
+        portada: "./img/PS5.jpg",
+        descripcion: "La consola de nueva generación de Sony con gráficos en 4K, tiempos de carga ultrarrápidos y títulos exclusivos de última generación.",
+        juegos: [
+          {
+            titulo: "God of War Ragnarök",
+            peso: "84 GB",
+            descripcion: "Acompaña a Kratos y Atreus en un viaje mítico en busca de respuestas antes de que llegue el Ragnarök.",
+            imagenPortada: "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ee/God_of_War_Ragnar%C3%B6k_cover.jpg/250px-God_of_War_Ragnar%C3%B6k_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+            imagenPreview: "https://assetsio.gnwcdn.com/god-war-ragnarok-2799417.png?width=690&quality=85&format=jpg&dpr=3&auto=webp",
+            linksDescarga: [
+              { texto: "Descargar Parte 1", url: "https://linkoficial.transfernow.net/es/cld?utm_source=20250301tb4gxC21" },
+              { texto: "Descargar Parte 2", url: "https://linkoficial.transfernow.net/es/cld?utm_source=20250301aXYoqx9G" }
+            ]
+          },
+          {
+            titulo: "Tekken 8",
+            peso: "80 GB",
+            descripcion: "El torneo del Puño de Hierro regresa con gráficos impulsados por Unreal Engine 5 y el épico enfrentamiento entre Jin Kazama y Kazuya Mishima.",
+            imagenPortada: "https://upload.wikimedia.org/wikipedia/en/b/b4/Tekken_8_cover_art.jpg",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfZZlsf9kfHfkk91ahSrllLtTRltxADYEtHiDCKSDfNFp5Mz_4FMT5Mek&s=10",
+            linksDescarga: [
+              { texto: "Descargar Parte 1", url: "https://gofile.io/d/IyqjWm" },
+              { texto: "Descargar Parte 2", url: "https://gofile.io/d/W172Yl" }
+            ]
+          },
+          {
+            titulo: "EA SPORTS FC 27 (FIFA 27)",
+            peso: "65 GB",
+            descripcion: "Vive la nueva temporada del fútbol mundial con plantillas actualizadas, físicas hiperrealistas HyperMotion y todos los torneos oficiales.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2sT1jK89ZPf0Yngat8hqxZ8j0P_pLBJmpccY_ARgRfdQ3BafNJyGWjUs&s=10",
+            imagenPreview: "https://image.api.playstation.com/vulcan/ap/rnd/202609/2115/371d926c74eca4b13fcf14f7b904ce77b392cf51f3b1d25d.jpg",
+            linksDescarga: [
+              { texto: "Descargar Parte 1", url: "link_fifa27_parte_1" },
+              { texto: "Descargar Parte 2", url: "link_fifa27_parte_2" },
+              { texto: "Descargar Parte 3", url: "link_fifa27_parte_3" },
+              { texto: "Descargar Parte 4", url: "link_fifa27_parte_4" },
+              { texto: "Descargar Parte 5", url: "link_fifa27_parte_5" },
+              { texto: "Descargar Parte 6", url: "link_fifa27_parte_6" },
+              { texto: "Descargar Parte 7", url: "link_fifa27_parte_7" }
+            ]
+          },
+          {
+            titulo: "Assassin's Creed Mirage",
+            peso: "98 GB",
+            descripcion: "Es un videojuego de acción y sigilo ambientado en la Bagdad del siglo IX, diseñado como un homenaje a los orígenes clásicos de la franquicia..",
+            imagenPortada: "https://image.api.playstation.com/vulcan/ap/rnd/202208/1718/phwiQjbJddEg979YucUoP3Vr.png",
+            imagenPreview: "https://i.guim.co.uk/img/media/d01f8486025ffaab41faa9ca9b6b88939e81eb7e/37_0_1800_1080/master/1800.jpg?width=445&dpr=1&s=none&crop=none",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=202503027JrG5zrG"
+          },
+          {
+            titulo: "Silent Hill f",
+            peso: "44 GB",
+            descripcion: "videojuego de terror psicológico y supervivencia ambientado en el Japón rural de la década de 1960.",
+            imagenPortada: "https://m.media-amazon.com/images/M/MV5BYzQyNmNlZDItZjJiNy00ZDY1LTllMGItNmZmNjZmMzYzMTJlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrn-jy4InUh88gxMn7nhAWPZmmpkIcuOJyrULY015a20gWsOMnCvhyiTc&s=10",
+            linkDescarga: "https://gofile.io/d/WxCcBk"
+          },
+          {
+            titulo: "Elden Ring Nightreign",
+            peso: "25 GB",
+            descripcion: "videojuego independiente de acción, supervivencia y roguelike cooperativo.",
+            imagenPortada: "https://image.api.playstation.com/vulcan/ap/rnd/202501/2901/9ff4b9fde2b7dce20fa282961454b7a81695d598eb5c7404.png",
+            imagenPreview: "https://p325k7wa.twic.pics/high/elden-ring/elden-ring-nightreign/00-page-product/ELDEN-RING-NIGHTREIGN-screenshot-1.jpg?twic=v1/resize=700/step=10/quality=80",
+            linkDescarga: "https://gofile.io/d/X65guX"
+          }
+        ]
+      },
+      {
+        id: "ps4",
+        nombre: "PlayStation 4",
+        logoCorto: "PS4",
+        subtitulo: "PlayStation 4",
+        portada: "./img/PS4.jpg",
+        descripcion: "La consola de Sony que marcó una generación. Un enorme catálogo de juegos, gráficos en HD y grandes aventuras inolvidables.",
+        juegos: [
+          {
+            titulo: "Red Dead Redemption 2",
+            peso: "105 GB",
+            descripcion: "Una épica historia sobre la vida en el corazón implacable de Estados Unidos en 1899 junto a Arthur Morgan y la banda de Van der Linde.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZEMtBJYOKeuFxpFxD846h9sm-Imbb8ByWulSO3eLwXUZFB_K088aNjHjk&s=10",
+            imagenPreview: "https://gaming-cdn.com/images/news/articles/16406/cover/red-dead-redemption-ya-esta-disponible-con-mejoras-en-ps5-xbox-series-y-switch-2-cover692ed4a32b894.jpg",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20250303RKb7DxsD"
+          },
+          {
+            titulo: "The Last of Us Part I",
+            peso: "48 GB",
+            descripcion: "Vive la emotiva historia y los inolvidables personajes de Joel y Ellie en un mundo postapocalíptico.",
+            imagenPortada: "https://upload.wikimedia.org/wikipedia/en/8/86/The_Last_of_Us_Part_I_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+            imagenPreview: "https://hips.hearstapps.com/hmg-prod/images/the-last-of-us-parte-1-3-1662110547.jpg",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20250228X4yibmln"
+          },
+          {
+            titulo: "Marvel's Spider-Man Remastered",
+            peso: "88 GB",
+            descripcion: "Es un videojuego de acción y aventura en mundo abierto desarrollado por Insomniac Games.",
+            imagenPortada: "https://image.api.playstation.com/vulcan/ap/rnd/202009/3021/BtsjAgHT9pqHRXtN9FCk7xc8.png",
+            imagenPreview: "https://sm.ign.com/t/ign_latam/screenshot/default/52118119083-99ae478217-h_e3rz.1280.jpg",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=202503019eESj3Y0"
+          },
+          {
+            titulo: "God of War",
+            peso: "48 GB",
+            descripcion: "Videojuego de acción y aventura que reinventa la saga al trasladar a un Kratos más maduro y paternal a las tierras hostiles de la mitología nórdica.",
+            imagenPortada: "https://static.wikia.nocookie.net/godofwar/images/a/a8/Portada_God_of_War_%282018%29.png/revision/latest?cb=20211008000250&path-prefix=es",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlSbJXbhj4gpYd09FUPCcrbZZbbnRMzjglvSqeYqCSwA&s=10",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=202503019eESj3Y0"
+          },
+          {
+            titulo: "Need for Speed: Most Wanted",
+            peso: "48 GB",
+            descripcion: "Carreras ilegales y persecuciones policiales.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVtEcV0NL4kw8Qm5A3Rc3EVgYl40VL9pZBulm0DeVYVyjHL_AKluY-swyK&s=10",
+            imagenPreview: "https://external-preview.redd.it/need-for-speed-will-return-in-new-and-interesting-ways-says-v0-dXRsLChEbUtui91w4dmfSejMiBRYaEM7uhUogjcaLbE.jpg?auto=webp&s=dc369c896037a08a1226d6d4ee632db88ac19ba8",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=202503014aWRJHD1"
+          },
+          {
+            titulo: "Sekiro: Shadows Die Twice",
+            peso: "48 GB",
+            descripcion: "Mundo lleno de divercion y combate realista.",
+            imagenPortada: "https://upload.wikimedia.org/wikipedia/en/6/6e/Sekiro_art.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlZRyNalYJikjMNNXBhAPqg6ivb28WRPTrBoub80BP5x4n5cl9ZTpILltT&s=10",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20250228B6t9CMDo"
+          },
+          {
+            titulo: "Elden Ring",
+            peso: "48 GB",
+            descripcion: "Vive la historia de fantasia.",
+            imagenPortada: "https://m.media-amazon.com/images/M/MV5BZGQxMjYyOTUtNjYyMC00NzdmLWI4YmYtMDhiODU3Njc5ZDJkXkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg",
+            imagenPreview: "https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/05/ELDEN-RING-NIGHTREIGN-_-Ironeye-Character-Trailer-0-22-screenshot.jpg?w=1600&h=900&fit=crop",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20250302p7tTFd57"
+          },
+          {
+            titulo: "Dark Souls Remastered",
+            peso: "48 GB",
+            descripcion: "La versión mejorada en alta definición del influyente videojuego de rol y acción (RPG) de fantasía oscura.",
+            imagenPortada: "https://static.wikia.nocookie.net/dark-souls/images/5/59/Dark_Souls_Remastered_Portada.jpg/revision/latest?cb=20180419171906&path-prefix=es",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqGzlWsnu0vuHq_CKKDzhVHfiigXTyFq0nkSJ50tZ6pHQBdw7zXbTnbOHN&s=10",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20250228xsDPHJ0X"
+          }
+        ]
+      },
+      {
+        id: "ps3",
+        nombre: "PlayStation 3",
+        logoCorto: "PS3",
+        subtitulo: "PlayStation 3",
+        portada: "./img/PS3.jpeg",
+        descripcion: "Clásicos inolvidables de la era HD de PlayStation con sagas legendarias de acción, carreras y aventura.",
+        juegos: [
+          {
+            titulo: "Los mejores juegos de PS3  ",
+            peso: "15 GB",
+            descripcion: "Los mejores juegos y mas divertidos de tu consola favorita.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz8YjRDmWEAB1OKyzU4_4BaKvQKgR7e_qGhG0bfjtgn1_TsDQd5U4YIfgb&s=10",
+            imagenPreview: "https://img.asmedia.epimg.net/resizer/v2/F3JZKWKG6VPJPDB4SOTKBGHXDI.jpg?auth=b5b2640bc95d892185f14729236f173e02f3343ebc679c3d65b434840d8071a2&width=1472&height=828&smart=true",
+            linkDescarga: "https://gofile.io/d/TSB4WZ"
+          },
+          {
+            titulo: "Acccion en tus manos",
+            peso: "82 GB",
+            descripcion: "Los ultimos titulos de PS3, divercion garantizada.",
+            imagenPortada: "https://i.pinimg.com/736x/31/03/5c/31035cdee83138dcf71e902f893669b6.jpg",
+            imagenPreview: "https://i.guim.co.uk/img/static/sys-images/Travel/Late_offers/pictures/2010/3/10/1268226260659/godofwar-001.jpg?width=465&dpr=1&s=none&crop=none",
+            linkDescarga: "https://gofile.io/d/dE7o7w"
+          },
+          {
+            titulo: "Paquete de juegos de Ps3",
+            peso: "130 GB",
+            descripcion: "Los mejores juegos y mas divertidos de tu consola favorita.",
+            imagenPortada: "https://m.media-amazon.com/images/I/91lTIZvfWfL.jpg",
+            imagenPreview: "https://i.ytimg.com/vi/wcgDBUJEKiU/maxresdefault.jpg",
+            linkDescarga: "https://gofile.io/d/6JbqrQ"
+          }
+        ]
+      },
+      {
+        id: "ps2",
+        nombre: "PlayStation 2",
+        logoCorto: "PS2",
+        subtitulo: "PlayStation 2",
+        portada: "./img/PS2.jpeg",
+        descripcion: "La consola más vendida de la historia con el catálogo más variado y querido por todos los gamers.",
+        juegos: [
+          {
+            titulo: "GTA San Andreas",
+            peso: "65 GB",
+            descripcion: "Regresa a Los Santos con Carl Johnson y domina las calles en este clásico eterno.",
+            imagenPortada: "https://static.wikia.nocookie.net/esgta/images/c/c2/Grand_Theft_Auto_San_Andreas.JPG/revision/latest/scale-to-width-down/1200?cb=20161127211015",
+            imagenPreview: "https://play-lh.googleusercontent.com/kA2XMX5UYWeX0kYkGG8oomYD-DGms33OPG13kr62ztngpOcbJE60CuO5LlHNtCM_h1lVAKmXLKZhKKnqf1SIfg=w526-h296-rw",
+            linkDescarga: "https://gofile.io/d/KKxaRr"
+          },
+          {
+            titulo: "Dragon Ball Z Budokai Tenkaichi 3",
+            peso: "3.8 GB",
+            descripcion: "Más de 160 personajes jugables en las batallas más intensas de Dragon Ball en PS2.",
+            imagenPortada: "https://m.media-amazon.com/images/M/MV5BZmU4ZjQ4ODYtM2Y0OS00M2E4LWI1ZjItMDBlYTA0ODBhMGFkXkEyXkFqcGc@._V1_.jpg",
+            imagenPreview: "https://i.ytimg.com/vi/o7DGLhs-Gc0/maxresdefault.jpg",
+            linkDescarga: "https://tu-link-descarga.com/dbz-bt3"
+          },
+          {
+            titulo: "Tekken Tag Tournament",
+            peso: "3.8 GB",
+            descripcion: "Más de 160 personajes jugables en las batallas más intensas de Dragon Ball en PS2.",
+            imagenPortada: "https://m.media-amazon.com/images/M/MV5BN2M3ZjQ0NDktNWI4Ny00MzhiLTgyMGMtNjNjZjJkOTQ5NDNmXkEyXkFqcGc@._V1_.jpg",
+            imagenPreview: "https://m.media-amazon.com/images/M/MV5BNWUyNTQ1NmItMTJiNC00ZDcxLTgzOWEtMWQ1NGZmMTkyY2I2XkEyXkFqcGc@._V1_.jpg",
+            linkDescarga: "https://tu-link-descarga.com/dbz-bt3"
+          }
+        ]
+      },
+      {
+        id: "ps1",
+        nombre: "PlayStation 1",
+        logoCorto: "PS1",
+        subtitulo: "PlayStation",
+        portada: "./img/PS1.jpeg",
+        descripcion: "Donde comenzó la revolución 3D de Sony. Revive los clásicos retro que definieron una época.",
+        juegos: [
+          {
+            titulo: "Paquete de juegos de PS1",
+            peso: "50 GB",
+            descripcion: "Viaja a través del tiempo con tu consola preferica.",
+            imagenPortada: "https://comicbook.com/wp-content/uploads/sites/4/2026/02/p-s-1_058238.png?resize=2000,1125",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYp961nltiFSA0zi83ktaLfPq3l-cgtVQZw1LJJzRf7Jj1u1SmJHTpuRx-&s=10",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20260828pNkjXXvC"
+          }
+        ]
+      },
+      {
+        id: "psp",
+        nombre: "PlayStation Portable",
+        logoCorto: "PSP",
+        subtitulo: "Portátil Sony",
+        portada: "./img/PSP.jpg",
+        descripcion: "Potencia de consola de sobremesa en la palma de tu mano con cientos de joyas portátiles.",
+        juegos: [
+          {
+            titulo: "Paquete de juegos PSP",
+            peso: "129 GB",
+            descripcion: "Variedad de juegos de Play Station Portable al alcance tuyo con un click.",
+            imagenPortada: "https://play-lh.googleusercontent.com/_e_UguXN2AqTNDRr0z06O2pq8LiB52KM1ZegfhzgPrCqDgHIq9LHIpHnwJVybtQXCHsVLmYpqDKNH8qO7SG2UA",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4rpDhKTPgUmC6W--v9aLL8ehKjsNTVV2JMV9CUX6F2cn5Yh7vm3v5rqs&s=10",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20260828ltmGn1kU"
+          }
+        ]
+      },
+      {
+        id: "xbox-one",
+        nombre: "Xbox One",
+        logoCorto: "XBOX ONE",
+        subtitulo: "Xbox One",
+        portada: "./img/XBOXONE.jpg",
+        descripcion: "Grandes exclusivos de Microsoft, conducción extrema y aventuras en mundo abierto.",
+        juegos: [
+          {
+            titulo: "GTA V",
+            peso: "118 GB",
+            descripcion: "Explora Los Santos y el condado de Blaine en la experiencia definitiva de acción en mundo abierto.",
+            imagenPortada: "https://store-images.s-microsoft.com/image/apps.32034.68565266983380288.0f5ef871-88c0-45f7-b108-6aacbc041fcf.9b094362-c51d-49e5-9e92-80710c585fca",
+            imagenPreview: "https://sm.ign.com/t/ign_es/articlepage/g/grand-theft-auto-5-a-new-perspective/grand-theft-auto-5-a-new-perspective_d8py.1280.jpg",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20250302L2Vycvih"
+          },
+          {
+            titulo: "Battlefield 6",
+            peso: "48 GB",
+            descripcion: "Desata el poder de los guerreros más fuertes del universo en combates destructivos a máxima velocidad.",
+            imagenPortada: "https://i.redd.it/3rm7rogu45tf1.jpg",
+            imagenPreview: "https://game.intel.com/wp-content/uploads/2026/05/battfield6-season3-02-1920x1080-1.jpg",
+            linkDescarga: "https://gofile.io/d/bargIK"
+          },
+          {
+            titulo: "Dragon Ball: Sparking! Zero",
+            peso: "90 GB",
+            descripcion: "Desata el poder de los guerreros más fuertes del universo en combates destructivos a máxima velocidad.",
+            imagenPortada: "https://upload.wikimedia.org/wikipedia/en/7/7f/DBZ_Sparking_Zero_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+            imagenPreview: "https://www.cgmagonline.com/wp-content/uploads/2026/08/dragon-ball-sparking-zero-super-limit-breaking-neo-pc-review-7741.jpg",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=202502283AtvOlfU"
+          },
+          {
+            titulo: "Crysis 3 Remastered",
+            peso: "62 GB",
+            descripcion: "Desata el poder de los guerreros más fuertes del universo en combates destructivos a máxima velocidad.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ85cYK35fKLvuvB16q6e0C44REgLa5_O9znI-5DcyHBndgaAgi0aDNKNjQ&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmA7GMwJo6rV-QMxWoxQFftTAglSTtR_GXCKyWLrH10F4PErOcOomgJzo&s=10",
+            linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20250228S6zQH4lI"
+          },         
+          {
+            titulo: "Forza Horizon 5",
+            peso: "140 GB",
+            descripcion: "La aventura sobre ruedas continua con lo mejor.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL4hKrZ65FtYq3g4eUmzbfxPdkf-zfIhyNBw_X2ojLqm2-cOQo4OKfo3w&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv-BwYbxQFOF7qPx-EnnJkACOEVCkCVeYpZVZ904VFyif3M0oyyG9qeWzE&s=10",
+            linksDescarga: [
+              { texto: "Descargar Parte 1", url: "https://linkoficial.transfernow.net/es/cld?utm_source=20250304RfTbU37h" },
+              { texto: "Descargar Parte 2", url: "https://linkoficial.transfernow.net/es/cld?utm_source=202503053LRKuQCc" }
+            ]
+          },
+          {
+            titulo: "Call of Duty: Black Ops III",
+            peso: "140 GB",
+            descripcion: "La aventura y accion fuego, estrategia tu eliges el mando.",
+            imagenPortada: "https://www.callofduty.com/content/dam/atvi/callofduty/legacy/blackops3/landing-digital/bo3-landig-bo3-boxart.jpg",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtOZPd5EusSQVJAnmBEsXllTCcJoP7X9cJeYOAtOQLNvPo54XASYTysdyu&s=10",
+            linksDescarga: [
+              { texto: "Descargar Parte 1", url: "https://linkoficial.transfernow.net/es/cld?utm_source=20250301txgdt0eD" },
+              { texto: "Descargar Parte 2", url: "https://linkoficial.transfernow.net/es/cld?utm_source=20250301tOMyDted" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "xbox-360",
+        nombre: "Xbox 360",
+        logoCorto: "XBOX 360",
+        subtitulo: "Xbox 360",
+        portada: "./img/XBOX360.jpg",
+        descripcion: "La consola que revolucionó el juego en línea y nos trajo sagas legendarias como Halo y Gears of War.",
+        juegos: [
+          {
+            titulo: "Paquete de juegos de tu XBOX 360",
+            peso: "51 GB",
+            descripcion: "Únete a esta aventura y goza de tus mejores juegos.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoA8pc3F4DTEv0ElGuCCnuG1tj9vf3BPtHpBVggJxtOg&s=10",
+            imagenPreview: "https://generacionxbox.com/wp-content/uploads/2025/03/juegos-retrocompatibles.jpeg",
+            linkDescarga: "https://gofile.io/d/bQChRo"
+          },
+          {
+            titulo: "Tekken Tag Tournament 2",
+            peso: "51 GB",
+            descripcion: "Diversion, combate unico e inigualable.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE0a92g_ogEJAm3h6WLypfU6jShoIiSp-aS1YVastUhlfic4zo9ioLafg&s=10",
+            imagenPreview: "https://i.ytimg.com/vi/UsjOucHvC7w/maxresdefault.jpg",
+            linkDescarga: "https:"
+          },
+          {
+            titulo: "grand theft auto V",
+            peso: "25 GB",
+            descripcion: "Únete a esta aventura y goza de tus mejores juegos.",
+            imagenPortada: "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/Grand_Theft_Auto_V.png/250px-Grand_Theft_Auto_V.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+            imagenPreview: "https://assetsio.gnwcdn.com/-1415120653382.jpg?width=1200&height=600&fit=crop&enable=upscale&auto=webp",
+            linkDescarga: "https:"
+          }
+        ]
+      },
+      {
+        id: "xbox-clasica",
+        nombre: "Xbox Clásica",
+        logoCorto: "XBOX",
+        subtitulo: "Original",
+        portada: "./img/XBOX.jpg",
+        descripcion: "La primera consola de Microsoft con joyas clásicas de disparos, carreras y acción.",
+        juegos: [
+          {
+            titulo: "Paquete de juegos Xbox",
+            peso: "4.1 GB",
+            descripcion: "Los mejores clasicos, horas de entretenimiento.",
+            imagenPortada: "https://img.icons8.com/fluent/1200/xbox.jpg",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5CgGgO4H48HTnGhdI7i1x24JMiyZ_mHKq3m-_KpexOz9y28R46rd1ijU&s=10",
+            linkDescarga: "https://gofile.io/d/roZ5gG"
+          }
+        ]
+      },
+      {
+        id: "switch",
+        nombre: "Nintendo Switch",
+        logoCorto: "SWITCH",
+        subtitulo: "Nintendo Switch",
+        portada: "./img/NINTENDO SWITCH.jpg",
+        descripcion: "Juega donde quieras y cuando quieras con los mejores títulos de Mario, Zelda y Pokémon.",
+        juegos: [
+          {
+            titulo: "Juegos populares de Nintendo Switch",
+            peso: "68.3 GB",
+            descripcion: "Explora sin limites aventuras interminables.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROplrf5gYGSJZq-6dxUtnPQzQ1HWS_9yFYmjKadKDjZg&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZIdVeasqQRpY5JiMezEtnHCYHvaUJCyLjY7CEc_r7zd0NEVdpdSw5J9L4&s=10",
+            linkDescarga: "https://linkoficial.transfernow.net/pt/cld?utm_source=20260520c9mXoXPr"
+          }
+        ]
+      },
+      {
+        id: "wii",
+        nombre: "Nintendo Wii",
+        logoCorto: "Wii",
+        subtitulo: "Nintendo",
+        portada: "./img/NINTENDOWII.jpg",
+        descripcion: "Diversión garantizada para toda la familia con clásicos inolvidables de Nintendo.",
+        juegos: [
+          {
+            titulo: "Coleccion de los mejores juegos",
+            peso: "12 GB",
+            descripcion: "Viaja por galaxias llenas de creatividad junto a Mario y Yoshi.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHnNEpVsHyoaXVflt3k9INx2v0fx70S7vbXhyDfeqBaeFU_55jO_MdquMZ&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBTNPccGWESMLxvCfkzPCNX0UC6E_SPZPr9vSUvChwxbplJnLXSPHoWA0&s=10",
+            linkDescarga: "https://gofile.io/d/CaynbQ"
+          }
+        ]
+      },
+      {
+        id: "wiiu",
+        nombre: "Nintendo Wii U",
+        logoCorto: "Wii U",
+        subtitulo: "Nintendo",
+        portada: "./img/NINTENDO WIIU.jpg",
+        descripcion: "Consola HD de Nintendo con grandes juegos de plataformas y aventuras multijugador.",
+        juegos: [
+          {
+            titulo: "Paquete de juegos de la Wiiu",
+            peso: "54 GB",
+            descripcion: "Compite en circuitos antigravedad con tus personajes favoritos de Nintendo.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvCo1ahufScd7u095SSe8Khe5CYZI_i2yMzYjmgQCwez2UHA8n9iUMdcI&s=10",
+            imagenPreview: "https://pbs.twimg.com/media/Cp90_cxWYAAcQUy?format=webp&name=large",
+            linkDescarga: "https://gofile.io/d/KcCbA6"
+          }
+        ]
+      },
+      {
+        id: "gamecube",
+        nombre: "GameCube",
+        logoCorto: "GAMECUBE",
+        subtitulo: "Nintendo",
+        portada: "./img/NINTENDORETRO.jpg",
+        descripcion: "El cubo mágico de Nintendo repleto de joyas atemporales.",
+        juegos: [
+          {
+            titulo: "Coleccion de tus mejores titulos",
+            peso: "39 GB",
+            descripcion: "El legendario juego de lucha que reúne a los héroes más icónicos de Nintendo.",
+            imagenPortada: "https://www.nintendo.com/eu/media/images/services/nintendo_switch_online_2/classic_games/gamecube_8/gamepage_1/16x9_HP_NSOClassics_GameCube.jpg",
+            imagenPreview: "https://media.vandal.net/m/5-2022/20225149431958_1.jpg",
+            linkDescarga: "https://tu-link-descarga"
+          }
+        ]
+      },
+      {
+        id: "n64",
+        nombre: "Nintendo 64",
+        logoCorto: "NINTENDO 64",
+        subtitulo: "Clásico 64-Bit",
+        portada: "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000046983/920b504d2e54f16bb7fcb76dcd56283bdcd1f695413848b478e631144013df13",
+        descripcion: "Obras maestras en 3D que marcaron la infancia de millones de jugadores.",
+        juegos: [
+          {
+            titulo: "Paquete de Juegos",
+            peso: "44 GB",
+            descripcion: "Explora el castillo de la Princesa Peach y recolecta las 120 estrellas de poder.",
+            imagenPortada: "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000046983/920b504d2e54f16bb7fcb76dcd56283bdcd1f695413848b478e631144013df13",
+            imagenPreview: "https://nintenduo.com/wp-content/uploads/2021/10/Nintendo-64.webp",
+            linkDescarga: "https://tu-link-descarga.com/mario64"
+          }
+        ]
+      },
+      {
+        id: "3ds",
+        nombre: "Nintendo 3DS",
+        logoCorto: "3DS",
+        subtitulo: "Nintendo 3DS",
+        portada: "https://i5.walmartimages.com/seo/Restored-Nintendo-New-3DS-XL-Red-Refurbished_474eb704-276f-4b8d-bcb4-272fee8abd64.fe50da7882fd50cda89b2771cfbb0613.jpeg",
+        descripcion: "Portátil de doble pantalla con entregas espectaculares de Pokémon, Zelda y Mario.",
+        juegos: [
+          {
+            titulo: "Ven y juega una aventura unica",
+            peso: "1.7 GB",
+            descripcion: "Comienza tu aventura en la región de Kalos y descubre las Megaevoluciones.",
+            imagenPortada: "https://nintenduo.com/wp-content/uploads/2024/09/Juego-3DS-Nintendo-Switch.webp",
+            imagenPreview: "https://www.nintendo.com/eu/media/images/10_share_images/systems_11/nintendo_3ds_28/H2x1_3DS_SystemLandingPage_v07_image1600w.jpg",
+            linkDescarga: "https://tu-link-descarga.com/pokemon-xy"
+          }
+        ]
+      },
+      {
+        id: "nds",
+        nombre: "Nintendo DS",
+        logoCorto: "NINTENDO DS",
+        subtitulo: "Doble Pantalla",
+        portada: "https://www.nintendo.com/eu/media/images/11_square_images/support_10/SQ_NintendoDSLite_support_image380w.jpg",
+        descripcion: "La portátil más exitosa de Nintendo con cientos de aventuras táctiles.",
+        juegos: [
+          {
+            titulo: "Coleccion de juegos favoritos.",
+            peso: "32 MB",
+            descripcion: "Plataformas clásico renovado para Nintendo DS.",
+            imagenPortada: "https://nintenduo.com/wp-content/uploads/2026/11/compuesta_grad-1080p-nth-hero-webp.webp",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnKJ-t2jI7w-YqZN1E4jHfIVyzLo6lMS9hfhV-dK5n7mAc_ndsDpLfoaI&s=10",
+            linkDescarga: "https://tu-link-descarga.com/nsmb-ds"
+          }
+        ]
+      },
+      {
+        id: "gba",
+        nombre: "Game Boy Advance",
+        logoCorto: "GBA",
+        subtitulo: "Game Boy Advance",
+        portada: "https://i.pinimg.com/736x/27/af/92/27af92bf7c33813e4dedca9c758454e4.jpg",
+        descripcion: "La reina de los 32 bits portátiles con joyas RPG y plataformas 2D.",
+        juegos: [
+          {
+            titulo: "Todo a tu alcance, que esperas",
+            peso: "16 MB",
+            descripcion: "Explora Hoenn y enfréntate al Equipo Magma y Equipo Aqua.",
+            imagenPortada: "https://imagenes.hobbyconsolas.com/files/image_1920_1080/uploads/imagenes/2023/04/25/6900da71f11a3.jpeg",
+            imagenPreview: "https://assets.nintendo.com/image/upload/q_auto/f_auto/dpr_2.0/store/software/switch/70010000062483/4a122bb5f61aadb6950c52cddb62dc2d04ea315999e811e052949e0082e1b29e",
+            linkDescarga: "https://tu-link-descarga.com/pokemon-esmeralda"
+          }
+        ]
+      },
+      {
+        id: "gbc",
+        nombre: "Game Boy Color",
+        logoCorto: "GB COLOR",
+        subtitulo: "Retro Color",
+        portada: "https://i.etsystatic.com/49376312/r/il/a2e033/7167287944/il_fullxfull.7167287944_bpdz.jpg",
+        descripcion: "Clásicos portátiles a todo color que marcaron toda una generación.",
+        juegos: [
+          {
+            titulo: "Go, una aventura te espera",
+            peso: "2 MB",
+            descripcion: "Viaja por Johto y Kanto en esta edición clásica de Game Boy Color.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4wkKoELQXnJFmx8N6A3XgC8pw9A75E3AVw86Ti8Rgrg&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsldo8LDvnlkNn2Wxy12I2D4SFpgcWIluhJ_WhLXQ_Z-GIpf3B-qLAjTU&s=10",
+            linkDescarga: "https://tu-link-descarga.com/pokemon-cristal"
+          }
+        ]
+      },
+      {
+        id: "gb",
+        nombre: "Game Boy",
+        logoCorto: "GAME BOY",
+        subtitulo: "Retro Clásico",
+        portada: "https://i.pinimg.com/474x/e2/65/86/e265867d72d3654301fbb6cec41d6f30.jpg",
+        descripcion: "El inicio del gaming portátil con títulos legendarios como Tetris y Super Mario Land.",
+        juegos: [
+          {
+            titulo: "Game Boy Clásico",
+            peso: "512 KB",
+            descripcion: "El rompecabezas más famoso de todos los tiempos.",
+            imagenPortada: "https://i.blogs.es/847188/nintendo_game_boy_by_rollingtombstone-d4xaud5/1366_2000.jpeg",
+            imagenPreview: "https://i0.wp.com/bitsyceluloide.wordpress.com/wp-content/uploads/2021/07/juegos-lanzamiento-gb-portada-copy.jpg?fit=1200%2C675&ssl=1",
+            linkDescarga: "https://tu-link-descarga.com/tetris-gb"
+          }
+        ]
+      },
+      {
+        id: "dreamcast",
+        nombre: "Sega Dreamcast",
+        logoCorto: "DREAMCAST",
+        subtitulo: "Sega",
+        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFSUA34_Kwc6fldCu8hUhphk2ngiiKkwtLR7iqn2IP5g&s=10",
+        descripcion: "La última gran consola de Sega con juegos arcade inolvidables.",
+        juegos: [
+          {
+            titulo: "Coleccion de juegos Sega Dreamcast",
+            peso: "12.1 GB",
+            descripcion: "Velocidad pura con Sonic y Shadow en una aventura épica.",
+            imagenPortada: "https://http2.mlstatic.com/D_NQ_NP_822424-MLM40309989116_012020-O.webp",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2zAiAOmJ5UpzOmAmjF28oQytiuNK_gksxr4v6ntZ7-U1dkHvqDMZ0mLvr&s=10",
+            linkDescarga: "https://tu-link-descarga.com/sonic-adv2"
+          }
+        ]
+      },
+      {
+        id: "mastersystem",
+        nombre: "Sega Master System",
+        logoCorto: "MASTER SYSTEM",
+        subtitulo: "Sega 8-Bit",
+        portada: "https://static.wikia.nocookie.net/world-of-media/images/b/b7/Sega-master-system-logo.jpg/revision/latest?cb=20160213214434",
+        descripcion: "Clásicos retro de 8 bits de Sega llenos de nostalgia y acción arcade.",
+        juegos: [
+          {
+            titulo: "Paquete inigualable de entretenimiento garantizado",
+            peso: "14 GB",
+            descripcion: "El clásico juego de plataformas y aventuras de Sega Master System.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYj-243VQE8cVaUPfNrwQj-OSQLWkxTye_1XQ7eGR7Oqt5fPYXx8U6dAI&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0Sx5Hy31VmJTFvcUL46iF1F3XzzRAgH-7lmQTHN1rxWYAaLdvXuCivJ4&s=10",
+            linkDescarga: "https://tu-link-descarga.com/alex-kidd"
+          }
+        ]
+      },
+      {
+        id: "JuegosPc",
+        nombre: "Juegos Retro PC",
+        logoCorto: "Juegos Pc",
+        subtitulo: "Retro Pc",
+        portada: "./img/PCGAMES.jpg",
+        descripcion: "Clásicos retro.",
+        juegos: [
+          {
+            titulo: "Los mejores juegos Retro",
+            peso: "....",
+            descripcion: "Variedad de juegos .",
+            imagenPortada: "https://i.redd.it/mvdg0ab25gjc1.jpeg",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvuyF-l26PTi0E9EzfzKY-5gh9X4NgMJhkQx_7N9SUi5qFyIIv8Qmhues&s=10",
+            linkDescarga: "https://catalogo-juegos-pc.vercel.app/"
+          }
+        ]
+      },
+      {
+        id: "VideoGamePre",
+        nombre: "VideoGame Premium",
+        logoCorto: "Emulador de consolas android",
+        subtitulo: "Juegos Android",
+        portada: "./img/EMULADOR ANDROID.jpg",
+        descripcion: "Clásicos retro Android.",
+        juegos: [
+          {
+            titulo: "Los mejores juegos Retro para Android",
+            peso: "....",
+            descripcion: "Variedad de juegos de tu consola favorita.",
+            imagenPortada: "https://img.utdstc.com/icon/04a/ce7/04ace7057130b5a06c6d8eed53adaadf7a9d5cc7758c5ddc85138509c06cc379:600",
+            imagenPreview: "https://i.ytimg.com/vi/oeQ5EFGZWCg/sddefault.jpg",
+            linkDescarga: "https://drive.google.com/file/d/1u4d5fUXbx0iUKHjePJgF8oUnwvSA6KSj/view"
+          }
+        ]
+      }
+    ];
+
+    let consolaSeleccionada = datosConsolas[1];
+
+    function cambiarPestana(idSeccion, botonPresionado) {
+      document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(idSeccion).classList.add('active');
+      botonPresionado.classList.add('active');
+
+      if (idSeccion === 'consolas') {
+        volverAConsolas();
+      }
+    }
+
+    function renderizarConsolas() {
+      const gridDerecha = document.getElementById('grid-consolas-derecha');
+      gridDerecha.innerHTML = '';
+
+      datosConsolas.forEach((consola) => {
+        const tarjeta = document.createElement('div');
+        tarjeta.className = 'console-tile' + (consola.id === consolaSeleccionada.id ? ' selected' : '');
+        tarjeta.innerHTML = `
+          <div class="console-tile-logo">${consola.logoCorto}</div>
+          <div class="console-tile-sub">${consola.subtitulo}</div>
+        `;
+
+        tarjeta.onclick = () => seleccionarConsola(consola, tarjeta);
+        gridDerecha.appendChild(tarjeta);
+      });
+
+      actualizarPanelIzquierdo(consolaSeleccionada);
+    }
+
+    function seleccionarConsola(consola, elementoTarjeta) {
+      consolaSeleccionada = consola;
+      document.querySelectorAll('.console-tile').forEach(t => t.classList.remove('selected'));
+      elementoTarjeta.classList.add('selected');
+      actualizarPanelIzquierdo(consola);
+    }
+
+    function actualizarPanelIzquierdo(consola) {
+      document.getElementById('detalle-consola-img').src = consola.portada;
+      document.getElementById('detalle-consola-titulo').textContent = consola.nombre;
+      document.getElementById('detalle-consola-desc').textContent = consola.descripcion;
+    }
+
+    function ingresarCatalogoJuegos() {
+      document.getElementById('selector-consolas-container').style.display = 'none';
+      const catalogo = document.getElementById('catalogo-juegos-container');
+      catalogo.classList.add('active');
+
+      document.getElementById('cat-consola-thumb').src = consolaSeleccionada.portada;
+      document.getElementById('cat-consola-nombre').textContent = consolaSeleccionada.nombre;
+      document.getElementById('cat-consola-sub').textContent = consolaSeleccionada.descripcion;
+
+      const gridJuegos = document.getElementById('grid-juegos-disponibles');
+      gridJuegos.innerHTML = '';
+      const listaJuegos = consolaSeleccionada.juegos;
+      document.getElementById('contador-juegos').textContent = `${listaJuegos.length} juego(s) disponibles`;
+
+      listaJuegos.forEach((juego, index) => {
+        const card = document.createElement('div');
+        card.className = 'game-card' + (index === 0 ? ' active-game' : '');
+        card.innerHTML = `
+          <img class="game-card-img" src="${juego.imagenPortada}" alt="${juego.titulo}">
+          <div class="game-card-info">
+            <div>
+              <div class="game-card-title">${juego.titulo}</div>
+              <div class="game-card-size">${juego.peso}</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00a8ff" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </div>
+        `;
+
+        card.onclick = () => {
+          document.querySelectorAll('.game-card').forEach(c => c.classList.remove('active-game'));
+          card.classList.add('active-game');
+          mostrarDetalleJuego(juego);
+        };
+
+        gridJuegos.appendChild(card);
+      });
+
+      if (listaJuegos.length > 0) {
+        mostrarDetalleJuego(listaJuegos[0]);
+      }
+    }
+
+    function mostrarDetalleJuego(juego) {
+      document.getElementById('juego-activo-titulo').textContent = juego.titulo;
+      document.getElementById('juego-activo-desc').textContent = juego.descripcion;
+      document.getElementById('juego-activo-peso').textContent = juego.peso;
+      document.getElementById('juego-activo-plataforma').textContent = consolaSeleccionada.nombre;
+      document.getElementById('juego-activo-preview1').src = juego.imagenPreview;
+      document.getElementById('juego-activo-preview2').src = juego.imagenPortada;
+
+      const contenedorBotones = document.getElementById('juego-activo-botones');
+      const iconoDescarga = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      `;
+
+      if (Array.isArray(juego.linksDescarga) && juego.linksDescarga.length > 0) {
+        contenedorBotones.innerHTML = juego.linksDescarga
+          .map(parte => `
+            <a href="${parte.url}" target="_blank" class="btn-download-game">
+              ${iconoDescarga}
+              ${parte.texto}
+            </a>
+          `)
+          .join('');
+      } else {
+        contenedorBotones.innerHTML = `
+          <a href="${juego.linkDescarga || '#'}" target="_blank" class="btn-download-game">
+            ${iconoDescarga}
+            Descargar Juego
+          </a>
+        `;
+      }
+    }
+
+    function volverAConsolas() {
+      document.getElementById('catalogo-juegos-container').classList.remove('active');
+      document.getElementById('selector-consolas-container').style.display = 'grid';
+    }
+
+    function actualizarReloj() {
+      const ahora = new Date();
+      const horas = String(ahora.getHours()).padStart(2, '0');
+      const minutos = String(ahora.getMinutes()).padStart(2, '0');
+      document.getElementById('live-clock').textContent = `${horas}:${minutos}`;
+    }
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const copos = Array.from({ length: 75 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.8 + 1,
+      d: Math.random() * 1 + 0.4
+    }));
+
+    function animarNieve() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.beginPath();
+      for (let i = 0; i < copos.length; i++) {
+        const c = copos[i];
+        ctx.moveTo(c.x, c.y);
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2, true);
+        c.y += c.d;
+        c.x += Math.sin(c.y * 0.01) * 0.4;
+        if (c.y > height) {
+          c.y = -5;
+          c.x = Math.random() * width;
+        }
+      }
+      ctx.fill();
+      requestAnimationFrame(animarNieve);
+    }
+
+    inicializarControlAcceso();
+    renderizarConsolas();
+    animarNieve();
+  </script>
+</body>
+</html>
