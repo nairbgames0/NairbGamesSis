@@ -789,7 +789,6 @@
       color: #94a3b8;
       font-weight: 600;
     }
-
     /* ==========================================================================
        8. OTRAS SECCIONES: VIDEOS DE GUÍA, ÚLTIMAS ACTUALIZACIONES Y CONTACTO
        ========================================================================== */
@@ -829,6 +828,159 @@
       border: none;
       margin-bottom: 12px;
       background: #000;
+    }
+
+    /* ==========================================================================
+       8B. ESTILOS EXCLUSIVOS PARA ÚLTIMAS ACTUALIZACIONES (TARJETAS COMPACTAS,
+           BOTONES DE DESCARGA MULTIPARTE Y BOTÓN DE TUTORIAL DE YOUTUBE)
+       ========================================================================== */
+    .updates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 340px));
+      gap: 22px;
+      justify-content: flex-start;
+    }
+
+    .update-card {
+      background: linear-gradient(165deg, rgba(16, 28, 52, 0.94), rgba(8, 14, 28, 0.98));
+      border: 1.5px solid rgba(0, 243, 255, 0.28);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .update-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 22px rgba(0, 243, 255, 0.3);
+    }
+
+    .update-card-cover {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    }
+
+    .update-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .update-card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .update-card-desc {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    /* Contenedor de botones de descarga y tutorial */
+    .update-download-list {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Botón de descarga llamativo estilo gamer/neón */
+    .btn-update-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+      border: 1.5px solid #7dd3fc;
+      box-shadow: 0 0 14px rgba(0, 168, 255, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-update-download:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 0 22px rgba(0, 243, 255, 0.85);
+      filter: brightness(1.08);
+    }
+
+    /* Variantes de color opcionales para múltiples partes */
+    .btn-update-download.parte-2 {
+      background: linear-gradient(90deg, #00a86b 0%, #00e676 100%);
+      border-color: #86efac;
+      box-shadow: 0 0 14px rgba(0, 230, 118, 0.4);
+    }
+
+    .btn-update-download.parte-2:hover {
+      box-shadow: 0 0 22px rgba(0, 230, 118, 0.8);
+    }
+
+    .btn-update-download.parte-3 {
+      background: linear-gradient(90deg, #7c3aed 0%, #06b6d4 100%);
+      border-color: #67e8f9;
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.4);
+    }
+
+    .btn-update-download.parte-3:hover {
+      box-shadow: 0 0 22px rgba(0, 243, 255, 0.85);
+    }
+
+    .btn-update-download.parte-4 {
+      background: linear-gradient(90deg, #d97706 0%, #facc15 100%);
+      color: #070b14;
+      border-color: #fef08a;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.4);
+    }
+
+    .btn-update-download.parte-4:hover {
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.85);
+    }
+
+    /* Botón opcional para Tutorial de Instalación en YouTube */
+    .btn-update-tutorial {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      background: linear-gradient(90deg, #dc2626 0%, #ff2a55 100%);
+      border: 1.5px solid #fda4af;
+      box-shadow: 0 0 14px rgba(255, 42, 85, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-update-tutorial:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 0 24px rgba(255, 42, 85, 0.85);
+      filter: brightness(1.08);
     }
 
     .contact-box {
@@ -880,6 +1032,14 @@
       }
       .nav-tabs {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .updates-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .update-card {
+        width: 100%;
+        max-width: 360px;
       }
     }
   </style>
@@ -1135,51 +1295,150 @@
       </div>
     </section>
 
-    <!-- VISTA 4: ÚLTIMAS ACTUALIZACIONES -->
+    <!-- ======================================================================
+         VISTA 4: ÚLTIMAS ACTUALIZACIONES (MODIFICADA: IMAGEN COMPACTA,
+         DESCARGAS POR PARTES Y BOTÓN OPCIONAL DE TUTORIAL DE YOUTUBE)
+         ====================================================================== -->
     <section id="actualizaciones" class="section-view">
       <h2 class="section-title">🚀 Últimas Actualizaciones de NAIRB GAMES</h2>
-      <div class="cards-grid-3">
-        <div class="info-card">
-          <img src="https://m.media-amazon.com/images/M/MV5BNzYxYTQ1ZWMtMmNmZC00MjcyLTk2ZTgtZjg3ZmNhYmUyYTY1XkEyXkFqcGc@._V1_.jpg" alt="Tekken Tag Tournament 2" class="card-cover">
-          <div class="card-body">
+
+      <div class="updates-grid">
+
+        <!-- TARJETA 1: Ejemplo SIN video tutorial (solo descarga directa) -->
+        <article class="update-card">
+          <!-- Reemplaza el src por tu URL o ruta de imagen (ej: img/tekken.jpg) -->
+          <img
+            src="https://m.media-amazon.com/images/M/MV5BNzYxYTQ1ZWMtMmNmZC00MjcyLTk2ZTgtZjg3ZmNhYmUyYTY1XkEyXkFqcGc@._V1_.jpg"
+            alt="Tekken Tag Tournament 2 Para PC"
+            class="update-card-cover"
+          >
+          <div class="update-card-body">
             <div>
-              <span class="tag-pill" style="margin-bottom: 10px; display: inline-block;">🎄 Especial Navidad 2026</span>
+              <span class="tag-pill">🎄 Especial Navidad 2026</span>
             </div>
-            <h3>Tekken Tag Tournament 2</h3>
-            <p class="card-desc">
+            <h3 class="update-card-title">Tekken Tag Tournament 2</h3>
+            <p class="update-card-desc">
               Videojuego de lucha en 3D desarrollado y publicado por Namco Bandai.
             </p>
-            <div class="download-group">
-              <a href="AQUI_LINK_DESCARGA_1" target="_blank" rel="noopener noreferrer" class="btn-download">
-                ⬇️ Descargar
-              </a>
-            </div>
-          </div>
-        </div>
 
-        <div class="info-card">
-          <img src="https://m.media-amazon.com/images/M/MV5BNDdjMjdiYjQtZDQwYS00ZmMyLWE0ZjAtYzI5NjFjY2RmYmQxXkEyXkFqcGc@._V1_.jpg" alt="Left 4 Dead 1 / 2 Online" class="card-cover">
-          <div class="card-body">
-            <div>
-              <span class="tag-pill" style="margin-bottom: 10px; display: inline-block;">⚡ Última Actualización</span>
+            <div class="update-download-list">
+              <!-- Reemplaza AQUI_LINK_DESCARGA_1 por tu enlace de descarga -->
+              <a href="https://drive.google.com/drive/folders/12XT6Q-0v_y89UbCbxM1XpNnSxcdK1Ok6?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-update-download">
+                ⬇️ DESCARGAR JUEGO
+              </a>
+
+              <!-- Si en el futuro quieres añadirle tutorial de YouTube a esta tarjeta, quita las marcas de comentario:
+              <a href="https://www.youtube.com/watch?v=TU_VIDEO_ID" target="_blank" rel="noopener noreferrer" class="btn-update-tutorial">
+                🎬 TUTORIAL DE INSTALACIÓN
+              </a>
+              -->
             </div>
-            <h3>Left 4 Dead 1 / 2 Online </h3>
-            <p class="card-desc">
-              Elige tu servidor preferido para descargar la última versión.
+          </div>
+        </article>
+
+        <!-- TARJETA 2: Ejemplo CON múltiples partes + Tutorial de YouTube -->
+        <article class="update-card">
+          <!-- Reemplaza el src por tu URL o ruta de imagen -->
+          <img
+            src="https://m.media-amazon.com/images/M/MV5BNDdjMjdiYjQtZDQwYS00ZmMyLWE0ZjAtYzI5NjFjY2RmYmQxXkEyXkFqcGc@._V1_.jpg"
+            alt="Left 4 Dead 1 / 2 Online"
+            class="update-card-cover"
+          >
+          <div class="update-card-body">
+            <div>
+              <span class="tag-pill">⚡ Última Actualización</span>
+            </div>
+            <h3 class="update-card-title">Left 4 Dead 1 / 2 Online</h3>
+            <p class="update-card-desc">
+              Elige la parte que deseas descargar y mira la guía de instalación.
             </p>
-            <div class="download-group">
-              <a href="AQUI_LINK_DESCARGA_2A" target="_blank" rel="noopener noreferrer" class="btn-download">
-                ⬇️ Descargar Prt 1
+
+            <div class="update-download-list">
+              <!-- Reemplaza AQUI_LINK_YOUTUBE por el link real de tu video de YouTube -->
+              <a href="https://www.youtube.com/watch?v=AQUI_LINK_YOUTUBE" target="_blank" rel="noopener noreferrer" class="btn-update-tutorial">
+                🎬 TUTORIAL DE INSTALACIÓN
               </a>
-              <a href="AQUI_LINK_DESCARGA_2B" target="_blank" rel="noopener noreferrer" class="btn-download alt-1">
-                ⬇️ Descargar Prt 2
+
+              <!-- Reemplaza AQUI_LINK_PARTE_1 por el enlace de la Parte 1 -->
+              <a href="AQUI_LINK_PARTE_1" target="_blank" rel="noopener noreferrer" class="btn-update-download">
+                ⬇️ DESCARGAR PARTE 1
               </a>
-              <a href="AQUI_LINK_DESCARGA_2C" target="_blank" rel="noopener noreferrer" class="btn-download alt-2">
-                ⬇️ Descargar Prt 3
+
+              <!-- Reemplaza AQUI_LINK_PARTE_2 por el enlace de la Parte 2 -->
+              <a href="AQUI_LINK_PARTE_2" target="_blank" rel="noopener noreferrer" class="btn-update-download parte-2">
+                ⬇️ DESCARGAR PARTE 2
+              </a>
+
+              <!-- Reemplaza AQUI_LINK_PARTE_3 por el enlace de la Parte 3 -->
+              <a href="AQUI_LINK_PARTE_3" target="_blank" rel="noopener noreferrer" class="btn-update-download parte-3">
+                ⬇️ DESCARGAR PARTE 3
+              </a>
+
+              <!-- Si necesitas más partes, copia y pega este bloque:
+              <a href="AQUI_LINK_PARTE_4" target="_blank" rel="noopener noreferrer" class="btn-update-download parte-4">
+                ⬇️ DESCARGAR PARTE 4
+              </a>
+              -->
+            </div>
+          </div>
+        </article>
+   <!-- TARJETA 4: Ejemplo SIN video tutorial (solo descarga directa) -->
+        <article class="update-card">
+          <!-- Reemplaza el src por tu URL o ruta de imagen (ej: img/tekken.jpg) -->
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMZAQ0ncWFcgWw44W5fwqPSEeif2ob-2d0GohvoTiU-KAE0lesECsrmEAT&s=10"
+            alt="Dragon ball tenkaichi 3 Para PC"
+            class="update-card-cover"
+          >
+          <div class="update-card-body">
+            <div>
+              <span class="tag-pill">🎄 Lo mejor para ti</span>
+            </div>
+            <h3 class="update-card-title">Dragon ball tenkaichi 3</h3>
+            <p class="update-card-desc">
+              Videojuego de lucha en 3D.
+            </p>
+
+            <div class="update-download-list">
+              <!-- Reemplaza AQUI_LINK_DESCARGA_1 por tu enlace de descarga -->
+              <a href="https://drive.google.com/file/d/1-bl5e1BKoi3HN1ISMhPVQ8QQSrHpiyaF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-update-download">
+                ⬇️ DESCARGAR JUEGO
+              </a>
+
+              <!-- Si en el futuro quieres añadirle tutorial de YouTube a esta tarjeta, quita las marcas de comentario:
+              <a href="https://www.youtube.com/watch?v=TU_VIDEO_ID" target="_blank" rel="noopener noreferrer" class="btn-update-tutorial">
+                🎬 TUTORIAL DE INSTALACIÓN
+              </a>
+              -->
+            </div>
+          </div>
+        </article>
+   <!-- TARJETA 5: Ejemplo SIN video tutorial (solo descarga directa) -->
+        <article class="update-card">
+          <!-- Reemplaza el src por tu URL o ruta de imagen (ej: img/tekken.jpg) -->
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiAiwJqvXMs2h7iKYwFjSVupaMb3Re45wWjslXgqh-6w&s=10"
+            alt="God of War III Para PC"
+            class="update-card-cover"
+          >
+          <div class="update-card-body">
+            <div>
+              <span class="tag-pill">🎄 Momento de superar los limites</span>
+            </div>
+            <h3 class="update-card-title">God of War III</h3>
+            <p class="update-card-desc">
+              Videojuego de accion y adrenalina unica.
+            </p>
+
+            <div class="update-download-list">
+              <!-- Reemplaza AQUI_LINK_DESCARGA_1 por tu enlace de descarga -->
+              <a href="https://drive.google.com/drive/folders/1d96wS9Lj9U_xmv-nn0Ve9-qwqaRL8mxp" target="_blank" rel="noopener noreferrer" class="btn-update-download">
+                ⬇️ DESCARGAR JUEGO
               </a>
             </div>
           </div>
-        </div>
+        </article>
+
       </div>
     </section>
 
@@ -1235,7 +1494,27 @@
       'AIBNV-4863-BMA6',
       'NAIRB-1025-RRC7',
       'MELOD-5025-LIP8',
-      'JQWEZ-5525-JON9'
+      'JQWEZ-5525-JON9',
+      'KTRLM-8419-VPA2',
+      'BZNXQ-3074-MND8',
+      'HPLWF-9261-RKT5',
+      'GYCVD-4810-LBS3',
+      'TMJRS-6738-CZN7',
+      'WNBKP-1592-QDF4',
+      'DFGHY-7305-XWR9',
+      'LPVMC-2946-JHT1',
+      'SRXQT-5183-YGK6',
+      'CVBZN-8620-PML2',
+      'QWMNR-4057-TBR8',
+      'ZKLJP-6194-NVD5',
+      'RTHYX-3829-FQS1',
+      'MNPBC-9472-ZKW7',
+      'JDFGL-1763-VHC4',
+      'XCVBT-5028-LMR9',
+      'PQRST-8391-BGN3',
+      'YUIOP-2614-KJD6',
+      'ASDFG-7940-MHL2',
+      'ZXCVB-4186-PRT8'
       // Agrega nuevas claves aquí abajo separadas por coma, por ejemplo:
       // 'NAIRB-2026-NUEVA1'
     ];
@@ -1556,7 +1835,7 @@
             linkDescarga: "https://gofile.io/d/TSB4WZ"
           },
           {
-            titulo: "Acccion en tus manos",
+            titulo: "Coleccion de juegos Ps3",
             peso: "82 GB",
             descripcion: "Los ultimos titulos de PS3, divercion garantizada.",
             imagenPortada: "https://i.pinimg.com/736x/31/03/5c/31035cdee83138dcf71e902f893669b6.jpg",
@@ -1582,6 +1861,14 @@
         descripcion: "La consola más vendida de la historia con el catálogo más variado y querido por todos los gamers.",
         juegos: [
           {
+            titulo: "Coleccion de Juegos Ps2",
+            peso: "63.8 GB",
+            descripcion: "Variedad de juegos de tu consola favorita",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAXbWWRZ_m3PZCjfjxL30YVXe6eion9kPS_U6aqfW6rmVUQug9O1JN0AH4&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjYSWvmfFRPBrBLxutqOv7CrDIr5J-SiYODRNqXJwrlowlPfOHp_E2deW8&s=10",
+            linkDescarga: "https://gofile.io/d/KKxaRr"
+          },
+          {
             titulo: "GTA San Andreas",
             peso: "65 GB",
             descripcion: "Regresa a Los Santos con Carl Johnson y domina las calles en este clásico eterno.",
@@ -1595,7 +1882,7 @@
             descripcion: "Más de 160 personajes jugables en las batallas más intensas de Dragon Ball en PS2.",
             imagenPortada: "https://m.media-amazon.com/images/M/MV5BZmU4ZjQ4ODYtM2Y0OS00M2E4LWI1ZjItMDBlYTA0ODBhMGFkXkEyXkFqcGc@._V1_.jpg",
             imagenPreview: "https://i.ytimg.com/vi/o7DGLhs-Gc0/maxresdefault.jpg",
-            linkDescarga: "https://tu-link-descarga.com/dbz-bt3"
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
           },
           {
             titulo: "Tekken Tag Tournament",
@@ -1603,7 +1890,79 @@
             descripcion: "Más de 160 personajes jugables en las batallas más intensas de Dragon Ball en PS2.",
             imagenPortada: "https://m.media-amazon.com/images/M/MV5BN2M3ZjQ0NDktNWI4Ny00MzhiLTgyMGMtNjNjZjJkOTQ5NDNmXkEyXkFqcGc@._V1_.jpg",
             imagenPreview: "https://m.media-amazon.com/images/M/MV5BNWUyNTQ1NmItMTJiNC00ZDcxLTgzOWEtMWQ1NGZmMTkyY2I2XkEyXkFqcGc@._V1_.jpg",
-            linkDescarga: "https://tu-link-descarga.com/dbz-bt3"
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "Army Men",
+            peso: "2 GB",
+            descripcion: "Regresa a la batalla con tus mejores elementos.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCCeyuqmkscb3lIfNfeoAqQxwhRraWy7dH-HmhbcD3zw&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQEIsB6zK0XVp1iqHS4VSQtmwz1WOcbTUt5eHEmO-SxA&s=10",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "Call of Duty World at War",
+            peso: "3.8 GB",
+            descripcion: "Hora de la batalla en PS2.",
+            imagenPortada: "https://m.media-amazon.com/images/I/81BOKyet26L._AC_UF1000,1000_QL80_.jpg",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU1Hibqd1xXzmPS4u7yfIQx87vTWtXiRpO044O9WvwKfJlHPtqoErhfAo&s=10",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "Crash Mind Over Mutant",
+            peso: "1.8 GB",
+            descripcion: "Aventura que te espera.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdiSCp-NkJRaiFnPSRql3wXrcLqZwGdrdDfML6ppwghw&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkFLBjY0MaPwlXHR4rjLRTbdndDxK89X9caPbRQMoAMA&s",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "Dark Cloud",
+            peso: "1 GB",
+            descripcion: "Regresa a la batalla con tus mejores elementos.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoNnkI2s_z-PfoSnn1hQQhZ4Zva5fGRskYqKbcGh8neSGdhCn_HNQ-4e4w&s=10",
+            imagenPreview: "https://thumb.wikimedia.org/wikipedia/en/thumb/8/86/Dark_Cloud_gameplay.jpg/250px-Dark_Cloud_gameplay.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "https://cdn11.bigcommerce.com/s-hfy8688lak/images/stencil/1280x1280/products/1440/4743/EU_SEStore_Large_FFXI_FreeTrial_NoESRB__35543.1789033093.png?c=1",
+            peso: "1.8 GB",
+            descripcion: "Más de 160 personajes jugables en las batallas más intensas de Dragon Ball en PS2.",
+            imagenPortada: "https://cdn11.bigcommerce.com/s-hfy8688lak/images/stencil/1280x1280/products/1440/4743/EU_SEStore_Large_FFXI_FreeTrial_NoESRB__35543.1789033093.png?c=1",
+            imagenPreview: "https://static0.polygonimages.com/wordpress/wp-content/uploads/chorus/uploads/chorus_asset/file/15750672/B002SQNGX2-2-lg.0.0.1487750947.jpg?w=1200&h=628&fit=crop",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "God of War II",
+            peso: "3.8 GB",
+            descripcion: "Kratos te espera para completar la aventura y accion.",
+            imagenPortada: "https://static.wikia.nocookie.net/godofwar/images/e/ef/Portada_God_of_War_II.png/revision/latest?cb=20211007232506&path-prefix=es",
+            imagenPreview: "https://s.pacn.ws/1/p/79/pa.130505.6.png?v=k1tsa6&width=560",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "Gran Turismo 4",
+            peso: "0.4 GB",
+            descripcion: "Regresa a la batalla con tus mejores elementos.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZNg3dwsuBeUK1DDzwN1P7eyUvWOYWStyWkFoSIIfcVY2TmcGKJAgWvzxK&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStdGbLnD-g_vPyTaoPIgN2c9XsjY2_PDWHQA6_cssn9g&s=10",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "Mega Man X",
+            peso: "1.8 GB",
+            descripcion: "Aventura con MegaMan.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPmINnlrH6diCwZHrDT5igdGuriYUlMRPw7okKSBWDbQ&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIPv45d9d-NEmU6zjW34ywXvbIMZLSFWQPMBfKKd2NTA&s=10",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
+          },
+          {
+            titulo: "Need for Speed  Underground 2",
+            peso: "2 GB",
+            descripcion: "Accion tras el volante.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxZ-4VA6_xSJxQwgqDq_kiywTvOLuRPSqxOWDWwHUalA&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUTUUmXcp5euqfoxf3f63f7-WcQsqaeAVwpsIYJnlcLQ&s=10",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1D9WPT6TZVQgdzfUv-_h6bkfGf0kD9WUY"
           }
         ]
       },
@@ -1622,7 +1981,311 @@
             imagenPortada: "https://comicbook.com/wp-content/uploads/sites/4/2026/02/p-s-1_058238.png?resize=2000,1125",
             imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYp961nltiFSA0zi83ktaLfPq3l-cgtVQZw1LJJzRf7Jj1u1SmJHTpuRx-&s=10",
             linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20260828pNkjXXvC"
-          }
+          },
+           {
+            titulo: "Yu-Gi-Oh! Forbidden Memories",
+            peso: "200 MB",
+            descripcion: "Viaja a través del tiempo con tu consola preferica.",
+            imagenPortada: "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b3/Yu-Gi-Oh%21_Forbidden_Memories_Cover.png/250px-Yu-Gi-Oh%21_Forbidden_Memories_Cover.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU86AnBRIYMzK7780rdsSCzULSQwZe6_a5xNbjKr83UQ&s=10",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+          },
+  {
+    titulo: "X-Men - Mutant Academy 2",
+    peso: "420 MB",
+    descripcion: "Peleas rápidas en 3D con mutantes de Marvel, combos aéreos y modos clásicos para PS1.",
+    imagenPortada: "https://i.ebayimg.com/images/g/GW4AAOSwOZRk5mQF/s-l400.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/pZ2W-5e7w9o/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Xenogears",
+    peso: "680 MB",
+    descripcion: "RPG épico con historia profunda, combate por turnos y mechas gigantes en dos discos de PS1.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/6/6f/Xenogears_box.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    imagenPreview: "https://i.ytimg.com/vi/6E3o8s7d0mI/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "WWF SmackDown!",
+    peso: "510 MB",
+    descripcion: "Lucha libre con superestrellas clásicas, modos carrera y combates trepidantes en el ring.",
+    imagenPortada: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/feb152e2-38e3-4ee6-ab4a-ed3ef8e04f54/dhjy34o-1155fd8f-2412-4e7b-943e-45e7eae304ec.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9mZWIxNTJlMi0zOGUzLTRlZTYtYWI0YS1lZDNlZjhlMDRmNTQvZGhqeTM0by0xMTU1ZmQ4Zi0yNDEyLTRlN2ItOTQzZS00NWU3ZWFlMzA0ZWMuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.Y7Y2ya_2fi1H66QkddYUdAKHzjqUEtN5h47trsBUZC8",
+    imagenPreview: "https://i.ytimg.com/vi/0k2o6p4z3v8/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "X-Men - Mutant Academy",
+    peso: "390 MB",
+    descripcion: "Combates uno contra uno con personajes icónicos de X-Men y movimientos especiales sencillos de ejecutar.",
+    imagenPortada: "https://i.ebayimg.com/images/g/GW4AAOSwOZRk5mQF/s-l400.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/9v5x8q1w2e4/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Worms Armageddon",
+    peso: "340 MB",
+    descripcion: "Estrategia por turnos con gusanos armados hasta los dientes, escenarios destructibles y humor absurdo.",
+    imagenPortada: "http://www.powerupgaming.ca/cdn/shop/products/Worms_Armageddon_USA_-image.jpg?v=1733540139",
+    imagenPreview: "https://i.ytimg.com/vi/2m8n4b6v0c1/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Wipeout XL",
+    peso: "450 MB",
+    descripcion: "Carreras futuristas antigravedad a máxima velocidad con armas en pista y música electrónica.",
+    imagenPortada: "https://assets-prd.ignimgs.com/2022/08/17/wipeoutxl-1660695350882.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/5j7k9l1m3n5/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Twisted Metal 4",
+    peso: "470 MB",
+    descripcion: "Combate vehicular caótico en arenas cerradas con vehículos armados y personajes excéntricos.",
+    imagenPortada: "https://i.ebayimg.com/images/g/z18AAOSwcXNlLAFr/s-l1200.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/8r4t6y2u0i9/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Vagrant Story",
+    peso: "490 MB",
+    descripcion: "RPG de acción oscuro con cadenas de ataque, creación de armas y una narrativa cinematográfica.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/a/a3/Vagrantstorybox.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    imagenPreview: "https://i.ytimg.com/vi/4e2r0t8y6u4/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Vigilante 8 - 2nd Offense",
+    peso: "430 MB",
+    descripcion: "Batallas sobre ruedas con físicas divertidas, mejoras de vehículos y escenarios amplios.",
+    imagenPortada: "https://i.ebayimg.com/images/g/vIMAAOSwPzxfCk8Y/s-l1200.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/3w1q9a7z5x3/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Wild 9",
+    peso: "380 MB",
+    descripcion: "Plataformas y acción con un látigo de energía para lanzar enemigos y activar mecanismos.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2n5r.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/7p5o3i1u9y7/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Winning Eleven",
+    peso: "430 MB",
+    descripcion: "Fútbol clásico de Konami en PS1 con partidos rápidos, selecciones y control preciso.",
+    imagenPortada: "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/Pro_Evolution_Soccer_2.jpg/250px-Pro_Evolution_Soccer_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    imagenPreview: "https://i.ytimg.com/vi/VSaRDJPG15Q/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Tekken 3",
+    peso: "550 MB",
+    descripcion: "Uno de los mejores juegos de lucha en 3D con un elenco icónico, combos fluidos y modos arcade.",
+    imagenPortada: "https://static.wikia.nocookie.net/tekken/images/6/6b/1449837691_1.jpg/revision/latest/scale-to-width-down/250?cb=20161123180038&path-prefix=en",
+    imagenPreview: "https://i.ytimg.com/vi/VchlTdUNCJU/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Tenchu 2 - Birth of the Stealth Assassins",
+    peso: "490 MB",
+    descripcion: "Acción y sigilo ninja con Rikimaru y Ayame usando gancho, espadas y asesinatos silenciosos.",
+    imagenPortada: "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Tenchu_2_-_Birth_of_the_Stealth_Assassins_Coverart.png/250px-Tenchu_2_-_Birth_of_the_Stealth_Assassins_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    imagenPreview: "https://i.ytimg.com/vi/Oi5IFxsUEGk/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Tenchu - Stealth Assassins",
+    peso: "460 MB",
+    descripcion: "Infiltración nocturna en el Japón feudal evitando guardias y cumpliendo misiones sin ser visto.",
+    imagenPortada: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/feb152e2-38e3-4ee6-ab4a-ed3ef8e04f54/dhndwla-445fd07a-33dd-45a2-b021-79c69e682679.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9mZWIxNTJlMi0zOGUzLTRlZTYtYWI0YS1lZDNlZjhlMDRmNTQvZGhuZHdsYS00NDVmZDA3YS0zM2RkLTQ1YTItYjAyMS03OWM2OWU2ODI2NzkuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.CThbQ4ASTySoCb_X2z9z3kwFXIOWdGLOEtF_QxGzYnY",
+    imagenPreview: "https://i.ytimg.com/vi/8g0pWUmwNhY/hqdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Tomb Raider 2",
+    peso: "520 MB",
+    descripcion: "Aventura y exploración con Lara Croft recorriendo templos, trampas y combates por todo el mundo.",
+    imagenPortada: "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d4/Tomb_Raider_II.png/250px-Tomb_Raider_II.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    imagenPreview: "https://i.ytimg.com/vi/tuMzVPLM0YE/mqdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Tony Hawk's Pro Skater 3",
+    peso: "480 MB",
+    descripcion: "Skate arcade frenético con combos encadenados, trucos espectaculares y pistas llenas de retos.",
+    imagenPortada: "https://i.ytimg.com/vi/8l5n454u_zA/hqdefault.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/8l5n454u_zA/maxresdefault.jpg",
+    linkDescarga: ""
+  },
+  {
+    titulo: "Twisted Metal 2",
+    peso: "440 MB",
+    descripcion: "Clásico combate sobre ruedas con armas pesadas, arenas destructibles y multijugador explosivo.",
+    imagenPortada: "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dd/Twisted_Metal_2.jpg/250px-Twisted_Metal_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    imagenPreview: "https://i.ytimg.com/vi/SalzC4MNjI8/mqdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Team Buddies",
+    peso: "360 MB",
+    descripcion: "Acción y estrategia en equipo apilando cajas para construir armas y vehículos en mapas caóticos.",
+    imagenPortada: "https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/Team_Buddies_Cover_Art.jpg/250px-Team_Buddies_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    imagenPreview: "https://i.ytimg.com/vi/_1wU1x8MiZI/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Rayman",
+    peso: "410 MB",
+    descripcion: "Plataformas clásicas en 2D con mundos coloridos, música memorable y niveles llenos de secretos.",
+    imagenPortada: "https://i.ytimg.com/vi/glOLzaGiORY/hqdefault.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/glOLzaGiORY/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Resident Evil 2",
+    peso: "690 MB",
+    descripcion: "Survival horror icónico en Raccoon City con Leon y Claire enfrentando zombis y acertijos.",
+    imagenPortada: "https://i.ytimg.com/vi/K4Y3wO8Tpcw/hqdefault.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/K4Y3wO8Tpcw/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Road Rash - Jailbreak",
+    peso: "390 MB",
+    descripcion: "Carreras ilegales en motocicleta con peleas a golpes, tráfico denso y persecuciones policiales.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7GKb0YJOhgUIXbyRwG2XMiZJSziXz-8q0cnGOYgMgBk87iuBekWCOwfVj&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/R2U1a3n5B8c/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Silent Hill",
+    peso: "330 MB",
+    descripcion: "Terror psicológico atmosférico con niebla densa, radio con interferencias y acertijos inquietantes.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0gciTMZ1aO65IMzTq1G3rkT4mhgZPeaicTPaleUcoKQ&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/8k9l0m1n2o3/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Soulblade",
+    peso: "460 MB",
+    descripcion: "Combates de lucha con armas en 3D, estilos variados y modos de historia y supervivencia en PS1.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9yWWShdmZCjmtAZ2I8YXwC-ot709gHbk3e7oAcwda9A&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/4a5b6c7d8e9/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Spider-Man 2 - Enter - Electro",
+    peso: "510 MB",
+    descripcion: "Acción y balanceo urbano con Spider-Man enfrentando a Electro y otros villanos clásicos.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/2/2f/Spider-Man_2_Enter_Electro_US_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    imagenPreview: "https://i.ytimg.com/vi/1q2w3e4r5t6/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Spider-Man",
+    peso: "480 MB",
+    descripcion: "Aventura clásica de Spider-Man con misiones por Nueva York, combos ágiles y enfrentamientos emblemáticos.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbtXnAhc9krTMW1m3jIeXqDknXGyt3TMZPYmSglcCmlQ&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/7u8i9o0p1a2/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Spyro - Year of the Dragon",
+    peso: "470 MB",
+    descripcion: "Plataformas 3D llenas de color, minijuegos, habilidades variadas y mundos por explorar con Spyro.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8GMnLCQS9ox2NQKbdyGSRXL4FNuE8S1XMsLr7F3W4oQ&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/3z4x5c6v7b8/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Spyro 3 Year Of The Dragon",
+    peso: "470 MB",
+    descripcion: "Tercera entrega de Spyro en PS1 con nuevos mundos, habilidades y minijuegos variados.",
+    imagenPortada: "https://media.gamestop.com/i/gamestop/10125260/Spyro-Year-of-the-Dragon---PlayStation-1",
+    imagenPreview: "https://i.ytimg.com/vi/3z4x5c6v7b8/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Street Fighter Alpha 3",
+    peso: "420 MB",
+    descripcion: "Lucha 2D técnica con tres estilos de combate (ISM), elenco amplio y ritmo intenso.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6aku.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/9x8c7v6b5n4/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Suikoden II",
+    peso: "530 MB",
+    descripcion: "RPG clásico con una historia bélica memorable, batallas tácticas y decenas de personajes reclutables.",
+    imagenPortada: "https://i.ebayimg.com/images/g/~kQAAOSwo4pYiRvA/s-l1200.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/5m4n3b2v1c0/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Super Shot Soccer",
+    peso: "350 MB",
+    descripcion: "Fútbol arcade desenfadado con tiros especiales exagerados, selecciones y partidas rápidas.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co31p9.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/1a2s3d4f5g6/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Syphon Filter",
+    peso: "490 MB",
+    descripcion: "Acción, sigilo y espionaje táctico con Gabe Logan usando cobertura, linterna y variedad de armas.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlFFupXq7XS-9B6ZlyF-Cc5BNTW9cMjnVJsg0vHT1-RQ&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/7h8j9k0l1z2/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "R4 - Ridge Racer Type 4",
+    peso: "460 MB",
+    descripcion: "Carreras arcade con derrapes fluidos, equipos de competición y una banda sonora electrónica icónica.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLdZipVOcNhqI3PPfktSBHllie-H8MJ0guo58tUEtyVA&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/3x4c5v6b7n8/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "Rayman",
+    peso: "410 MB",
+    descripcion: "Plataformas 2D clásicas con escenarios artísticos, retos de precisión y música inolvidable.",
+    imagenPortada: "https://i.ytimg.com/vi/glOLzaGiORY/hqdefault.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/glOLzaGiORY/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "R-Type Delta",
+    peso: "370 MB",
+    descripcion: "Matamarcianos horizontal en 3D con mecánicas de Force, disparos cargados y jefes exigentes.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1fysEhxIhcz8gDCDoUAac15kD7fHzNPwzW7AfAn2nDg&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/9p0o1i2u3y4/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "MediEvil",
+    peso: "440 MB",
+    descripcion: "Acción y aventura gótica con Sir Daniel Fortesque enfrentando hordas de no muertos en Gallowmere.",
+    imagenPortada: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/cbef4f56-4382-46b6-b78c-0887f921119c/dkfj8az-1a0a22c9-6456-46eb-9764-fa7123d7d3c4.png/v1/fill/w_894,h_894,q_70,strp/medievil_1998_playstation_1_hd_cover_art_by_yumpymcchump_dkfj8az-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9jYmVmNGY1Ni00MzgyLTQ2YjYtYjc4Yy0wODg3ZjkyMTExOWMvZGtmajhhei0xYTBhMjJjOS02NDU2LTQ2ZWItOTc2NC1mYTcxMjNkN2QzYzQucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.Du36mVznRgfLJMrpFEjEGHAyr-Edq9nzDNx7T9Fgs4U",
+    imagenPreview: "https://i.ytimg.com/vi/5t6y7u8i9o0/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  },
+  {
+    titulo: "MediEvil II",
+    peso: "460 MB",
+    descripcion: "Secuela de acción y humor gótico con Sir Daniel Fortesque en el Londres victoriano enfrentando nuevas amenazas.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQCUREkYNgUgAe7egpFir2ENAED4oOvlk6G4NiKLbSag&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/2w3e4r5t6y7/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij "
+  },
+  {
+    titulo: "Mega Man",
+    peso: "320 MB",
+    descripcion: "Acción y plataformas clásicas con el bombardero azul enfrentando jefes y superando niveles de precisión.",
+    imagenPortada: "https://i.ebayimg.com/images/g/AbcAAOSwux5YR2h5/s-l1200.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/8u9i0o1p2a3/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1pt_w6WrJMw3TBc02xInbquzY6IGvKIij"
+  }
         ]
       },
       {
@@ -1640,7 +2303,336 @@
             imagenPortada: "https://play-lh.googleusercontent.com/_e_UguXN2AqTNDRr0z06O2pq8LiB52KM1ZegfhzgPrCqDgHIq9LHIpHnwJVybtQXCHsVLmYpqDKNH8qO7SG2UA",
             imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4rpDhKTPgUmC6W--v9aLL8ehKjsNTVV2JMV9CUX6F2cn5Yh7vm3v5rqs&s=10",
             linkDescarga: "https://linkoficial.transfernow.net/es/cld?utm_source=20260828ltmGn1kU"
-          }
+          },
+          {
+            titulo: "Naruto - Ultimate Ninja Heroes",
+            peso: "129 GB",
+            descripcion: "Variedad de juegos de Play Station Portable al alcance tuyo con un click.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFg13d-PJIsI8Sxf-Kj4hti8VgAm72BBN1sC2VTV2vYA&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpqNndxCCcPmx1VjkB2AIxzYv5paQzUr8PU3uembscFQ&s=10",
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+          },
+  {
+    titulo: "NCAA Football 10",
+    peso: "1.1 GB",
+    descripcion: "Disfruta del fútbol americano universitario en PSP con equipos, estadios y modos de juego clásicos.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2xf1.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/X7ThTNSwQyE/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Need for Speed - Carbon - Own the City",
+    peso: "0.7 GB",
+    descripcion: "Carreras callejeras nocturnas, persecuciones intensas y personalización de autos en la ciudad.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/8/85/NFS_Carbon_Own_The_City_cover.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/sIqcGzwIsOo/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "N Plus",
+    peso: "0.1 GB",
+    descripcion: "Plataformas minimalistas de alta precisión donde debes esquivar trampas mortales y completar niveles contrarreloj.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZYSbTvnkwyW8qlUcin_6Nh5vbE8mlvXKJYgDAjSzC7g&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/6I4i3l-OjHo/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Namco Museum Battle Collection",
+    peso: "0.5 GB",
+    descripcion: "Recopilación de clásicos arcade de Namco adaptados para jugar en cualquier momento en PSP.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_cover_big/cocuky.webp",
+    imagenPreview: "https://i.ytimg.com/vi/r_cA9E6H59E/hqdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "NHL 07",
+    peso: "0.9 GB",
+    descripcion: "Hockey sobre hielo rápido y competitivo con controles ágiles pensados para partidas portátiles.",
+    imagenPortada: "https://www.vgchartz.com/games/boxart/full_1494617PALFrontccc.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/bVeaQ38HtHc/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "NHRA Drag Racing - Countdown to the Championship",
+    peso: "0.8 GB",
+    descripcion: "Aceleración pura en pistas de cuarto de milla ajustando motor, tracción y tiempos de reacción.",
+    imagenPortada: "https://www.vgchartz.com/games/boxart/full_7551749AmericaFrontccc.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/p2cTqCtoz5Q/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Nickelodeon Avatar - The Last Airbender",
+    peso: "0.7 GB",
+    descripcion: "Aventura y acción inspirada en el universo de Aang y el dominio de los cuatro elementos.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_cover_big/co53xe.webp",
+    imagenPreview: "https://i.ytimg.com/vi/r19hnsuocmc/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Nickelodeon SpongeBob's Truth or Square",
+    peso: "1.1 GB",
+    descripcion: "Minijuegos y niveles de plataformas protagonizados por Bob Esponja y sus amigos de Fondo de Bikini.",
+    imagenPortada: "https://static.wikia.nocookie.net/spongebob/images/7/72/SpongeBob%27s_Truth_or_Square_full_front_cover.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/HdEPEpqsDz0/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "ObsCure - The Aftermath",
+    peso: "1.2 GB",
+    descripcion: "Survival horror cooperativo con investigación, acertijos y combates contra criaturas en escenarios oscuros.",
+    imagenPortada: "https://www.vgchartz.com/games/boxart/full_3683137AmericaFrontccc.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/KzBhwjrRnHI/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+      {
+    titulo: "Open Season",
+    peso: "0.9 GB",
+    descripcion: "Aventura de acción y humor basada en la película animada con Boog y Elliot.",
+    imagenPortada: "https://s.pacn.ws/1/p/bu/pa.213463.1.jpg?v=m0ehjz",
+    imagenPreview: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT3w0lLtAFst3Eh19hEgYgzt7gz63QaEsp9D3K0zXzTS6Ooe_hZavXHiyWcmwvn8aZguiUgCfENcqfZp0k",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "OutRun 2006 - Coast 2 Coast",
+    peso: "0.8 GB",
+    descripcion: "Conducción arcade a toda velocidad con descapotables, rutas bifurcadas y banda sonora emblemática.",
+    imagenPortada: "https://i.ebayimg.com/images/g/3A8AAOSwETZfJ97j/s-l1200.jpg",
+    imagenPreview: "https://assetsio.gnwcdn.com/psp_SXuf783.jpg?width=2048&height=2048&fit=bounds&quality=85&format=jpg&auto=webp",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Pac-Man World 3",
+    peso: "0.8 GB",
+    descripcion: "Plataformas 3D donde Pac-Man explora mundos variados y enfrenta amenazas en el mundo espectral.",
+    imagenPortada: "https://i.ebayimg.com/images/g/WuwAAeSwQEhosgAV/s-l400.jpg",
+    imagenPreview: "https://i.ebayimg.com/images/g/WuwAAeSwQEhosgAV/s-l400.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Pac-Man World Rally",
+    peso: "0.5 GB",
+    descripcion: "Carreras de karts divertidas con personajes del universo Pac-Man, atajos y objetos especiales.",
+    imagenPortada: "https://media.gamestop.com/i/gamestop/10061137/Pac-Man-World-Rally---Sony-PSP?w=768&h=768&fmt=auto",
+    imagenPreview: "https://www.jnlgame.com/cdn/shop/products/72153_back.jpg?v=1664234580&width=5760",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Pangya - Fantasy Golf",
+    peso: "0.7 GB",
+    descripcion: "Golf de fantasía con tiros especiales, personajes carismáticos y escenarios llenos de color.",
+    imagenPortada: "http://www.powerupgaming.ca/cdn/shop/products/40743-106829.jpg?v=1733930100",
+    imagenPreview: "https://s.pacn.ws/1/p/8q/pa.157366.9.png?v=kjivru&width=480",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PaRappa the Rapper",
+    peso: "0.4 GB",
+    descripcion: "Juego musical de ritmo donde sigues el compás con comandos precisos en situaciones cómicas.",
+    imagenPortada: "https://s.pacn.ws/1/p/PA.75832.001.jpg?v=j9j1rc",
+    imagenPreview: "https://www.jnlgame.com/cdn/shop/products/6031_back.jpg?v=1666717206&width=5760",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Patapon",
+    peso: "0.4 GB",
+    descripcion: "Aventura rítmica y estratégica en la que guías a tu tribu marcando el ritmo con tambores.",
+    imagenPortada: "http://www.powerupgaming.ca/cdn/shop/products/89348_front.jpg?v=1733908406",
+    imagenPreview: "https://media.pocketgamer.com/artwork/na-wsx/patapon_1.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Patapon Demo",
+    peso: "0.1 GB",
+    descripcion: "Versión de prueba de Patapon para experimentar su mecánica rítmica de combate y avance.",
+    imagenPortada: "http://www.powerupgaming.ca/cdn/shop/products/89348_front.jpg?v=1733908406",
+    imagenPreview: "https://media.pocketgamer.com/artwork/na-wsx/patapon_1.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Patapon 2",
+    peso: "0.5 GB",
+    descripcion: "Secuela de ritmo y estrategia con nuevas clases de Patapons, héroes y jefes desafiantes.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/a/a8/Patapon2Box.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    imagenPreview: "https://futurefive.co.nz/uploads/story/2020/02/04/pataon_2_2.webp",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Patapon 3",
+    peso: "0.8 GB",
+    descripcion: "Entrega con mayor enfoque en progresión de héroes, personalización de equipo y misiones al ritmo del tambor.",
+    imagenPortada: "https://media.gamestop.com/i/gamestop/20018034/Patapon-3---Sony-PSP?w=768&h=768&fmt=auto",
+    imagenPreview: "https://www.avforums.com/styles/avf/editorial/block//263cb1e14346c9be74938b3700b7df58_3x3.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Payout - Poker & Casino",
+    peso: "0.3 GB",
+    descripcion: "Selección de juegos de cartas y mesas estilo casino para partidas rápidas en PSP.",
+    imagenPortada: "https://www.jnlgame.com/cdn/shop/products/68394_front.jpg?v=1571574006",
+    imagenPreview: "https://i.ytimg.com/vi/6iPQFKMRrjc/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PC Engine Best Collection - Ginga Ojousama Densetsu Collection",
+    peso: "1.1 GB",
+    descripcion: "Compilación clásica japonesa con títulos de la etapa PC Engine reunidos en un solo paquete.",
+    imagenPortada: "https://static.wikia.nocookie.net/galaxy-fraulein-yuna/images/d/d3/PCE_Best_Collection_GFY_Cover.jpg/revision/latest?cb=20251011205846",
+    imagenPreview: "https://static.wikia.nocookie.net/galaxy-fraulein-yuna/images/6/66/Ginga_Ojousama_Densetsu_Yuna_front.jpg/revision/latest/thumbnail/width/360/height/450?cb=20251010212336",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PDC World Championship Darts",
+    peso: "0.4 GB",
+    descripcion: "Simulación de dardos con torneos, puntería de precisión y distintos modos de puntuación.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/3/3b/PDC_World_Championship_Darts_2008_Coverart.png",
+    imagenPreview: "https://i.ytimg.com/vi/qCagV_LWKsQ/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PES 2008 - Pro Evolution Soccer",
+    peso: "1.1 GB",
+    descripcion: "Fútbol dinámico en PSP con jugadas rápidas, torneos y control táctico en el campo.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9qz1U7B_Z5AVlaicgLUWcbUvlj_4rWTls2rafwkeIaQ&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/oozlVTS8uFI/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PES 2009 - Pro Evolution Soccer",
+    peso: "1.2 GB",
+    descripcion: "Edición de fútbol con modos de temporada, copas y ajustes de estrategia para cada partido.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3vYRuoePfAdF39eTht-RE3A7E24WQ1UjNCJf53x11BJW0FavW_IPnrM&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/56AgUPeJJGU/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PES 2010 - Pro Evolution Soccer",
+    peso: "1.3 GB",
+    descripcion: "Fútbol competitivo con control de pases, tiros y gestión de alineaciones en múltiples idiomas.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/4/42/PES_2010_UK_Cover.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/JqiS8Mvs9-8/hqdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PES 2011 - Pro Evolution Soccer",
+    peso: "1.4 GB",
+    descripcion: "Entrega centrada en la construcción de jugadas, pases y torneos futbolísticos en PSP.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2XlPqoHDmWTZKma-c14xTc4dFAlGwkKtfmyBoaypnrdJJAc0ZsrF0VOg&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/9H5n54jBD_E/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PES 2012 - Pro Evolution Soccer",
+    peso: "1.4 GB",
+    descripcion: "Partidos de fútbol con ritmo ágil, modos de liga y opciones de equipo para jugar en cualquier lugar.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJbN1c8KsOIAI7zdXJX_pKJleoynZUlM0_KfzlOrE1Ow&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/F7ADm1ral9Q/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PES 2013 - Pro Evolution Soccer",
+    peso: "1.5 GB",
+    descripcion: "Uno de los títulos de fútbol más recordados de la consola con jugabilidad fluida y torneos.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_cover_big/coarpr.webp",
+    imagenPreview: "https://i.ytimg.com/vi/l-DcmOBxLNo/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "PES 2014 - Pro Evolution Soccer",
+    peso: "1.5 GB",
+    descripcion: "Cierre de la saga en PSP con clubes, selecciones y modos de juego clásicos para fans del fútbol.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ugw.webp",
+    imagenPreview: "https://i.ytimg.com/vi/Isqc-SewTcQ/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Peter Jackson's King Kong - The Official Game of the Movie",
+    peso: "0.9 GB",
+    descripcion: "Acción y supervivencia en la Isla Calavera alternando entre exploración y combates gigantescos.",
+    imagenPortada: "https://storage.googleapis.com/retrobroker/products/rtr_img_1984_1731451932732/1x.webp",
+    imagenPreview: "https://i.ytimg.com/vi/1YFMDlJAgpQ/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Petz - Dogz Family",
+    peso: "0.4 GB",
+    descripcion: "Cuida, entrena y juega con cachorros en actividades interactivas pensadas para un ritmo relajado.",
+    imagenPortada: "https://images.igdb.com/igdb/image/upload/t_720p/gqojqgvbpaqdn1yi4pnd.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/sD2OeJNw7fU/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Scooby-Doo! Who's Watching Who",
+    peso: "0.6 GB",
+    descripcion: "Resuelve misterios, explora escenarios y supera acertijos junto a Scooby y Misterio a la Orden.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/6/69/Scooby_Doo%21_Who%27s_Watching_Who_Cover.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/ttX172ScdvY/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Scrabble",
+    peso: "0.3 GB",
+    descripcion: "Juego clásico de formación de palabras con casillas especiales y partidas contra la máquina.",
+    imagenPortada: "https://www.thevideogamecompany.com/cdn/shop/products/scrabble-sony-psp-014633192346-cover-art.jpg?v=1658953939",
+    imagenPreview: "https://i.ytimg.com/vi/jOBcrRkGvZk/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Secret Agent Clank Demo",
+    peso: "0.2 GB",
+    descripcion: "Demo de acción, sigilo y gadgets protagonizada por Clank en misiones de espionaje.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/6/6f/Secretagentclank.jpg",
+    imagenPreview: "https://i.ytimg.com/vi/wqDRkL_6EkE/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Spelling Challenges and More!",
+    peso: "0.2 GB",
+    descripcion: "Retos de ortografía y vocabulario presentados en dinámicas directas y de práctica.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTzHTsls60QZ91hl2OBr5LCZ7DhzWy54fsgcCclpDr6UlEXpcZjANfx6E&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/OxqNnuSN_2E/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Spider-Man - Friend or Foe",
+    peso: "1.0 GB",
+    descripcion: "Acción y combate cooperativo donde Spider-Man forma equipo con héroes y villanos del universo Marvel.",
+    imagenPortada: "https://cdn11.bigcommerce.com/s-ymgqt/products/53091/images/57335/fioe-------------1__64881.1681846550.500.750.jpg?c=2",
+    imagenPreview: "https://i.ytimg.com/vi/b17QWttbFrg/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Spider-Man Web of Shadows",
+    peso: "1.1 GB",
+    descripcion: "Combates ágiles, balanceo por la ciudad y alianzas con personajes icónicos en una historia oscura.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnxowZb8bIOXgK_vYBU2erfuo9EALUA9vHYB6WndFVCg&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/Lo4p8S1b9tk/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Spider-Man 2",
+    peso: "0.9 GB",
+    descripcion: "Aventura de acción con misiones, combos y desplazamiento acrobático por la ciudad.",
+    imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk2DM_FW_OghqZ3UrdHACU5DYiZ4KF317yQ-_RzTrAMy_B290R7RSxiBQ&s=10",
+    imagenPreview: "https://i.ytimg.com/vi/lMJz7YBgHDY/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Call of Duty - Roads to Victory",
+    peso: "1.1 GB",
+    descripcion: "Shooter militar en primera persona con misiones de campaña basadas en escenarios históricos.",
+    imagenPortada: "https://upload.wikimedia.org/wikipedia/en/2/2c/Call_of_Duty_Roads_to_Victory.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+    imagenPreview: "https://i.ytimg.com/vi/7FJ0Nud-uRI/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  },
+  {
+    titulo: "Capcom Classics Collection Reloaded",
+    peso: "0.7 GB",
+    descripcion: "Antología de recreativas clásicas de Capcom con títulos de acción, disparos y arcade.",
+    imagenPortada: "https://www.thevideogamecompany.com/cdn/shop/products/capcom-classics-collection-reloaded-sony-psp-013388270118-cover-art.jpg?v=1658952783",
+    imagenPreview: "https://i.ytimg.com/vi/aJFIZ_eeRhQ/maxresdefault.jpg",
+    linkDescarga: "https://drive.google.com/drive/u/1/folders/1ayM2GHST6bTPRYFVxXRtM3oG1nbLtaoE"
+  }
+
         ]
       },
       {
@@ -1775,6 +2767,7 @@
             imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZIdVeasqQRpY5JiMezEtnHCYHvaUJCyLjY7CEc_r7zd0NEVdpdSw5J9L4&s=10",
             linkDescarga: "https://linkoficial.transfernow.net/pt/cld?utm_source=20260520c9mXoXPr"
           }
+          
         ]
       },
       {
@@ -1827,7 +2820,7 @@
             descripcion: "El legendario juego de lucha que reúne a los héroes más icónicos de Nintendo.",
             imagenPortada: "https://www.nintendo.com/eu/media/images/services/nintendo_switch_online_2/classic_games/gamecube_8/gamepage_1/16x9_HP_NSOClassics_GameCube.jpg",
             imagenPreview: "https://media.vandal.net/m/5-2022/20225149431958_1.jpg",
-            linkDescarga: "https://tu-link-descarga"
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1sa14fWIzzZgADgVr5mOysmXY939HWrX2"
           }
         ]
       },
@@ -1845,7 +2838,7 @@
             descripcion: "Explora el castillo de la Princesa Peach y recolecta las 120 estrellas de poder.",
             imagenPortada: "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000046983/920b504d2e54f16bb7fcb76dcd56283bdcd1f695413848b478e631144013df13",
             imagenPreview: "https://nintenduo.com/wp-content/uploads/2021/10/Nintendo-64.webp",
-            linkDescarga: "https://tu-link-descarga.com/mario64"
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1zZbCA3vlpWjLJCvRgu-w0WgFXSckY33J"
           }
         ]
       },
@@ -1863,7 +2856,7 @@
             descripcion: "Comienza tu aventura en la región de Kalos y descubre las Megaevoluciones.",
             imagenPortada: "https://nintenduo.com/wp-content/uploads/2024/09/Juego-3DS-Nintendo-Switch.webp",
             imagenPreview: "https://www.nintendo.com/eu/media/images/10_share_images/systems_11/nintendo_3ds_28/H2x1_3DS_SystemLandingPage_v07_image1600w.jpg",
-            linkDescarga: "https://tu-link-descarga.com/pokemon-xy"
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1qY41Om305_LrI2-brD32DG2OGh4rHvt6"
           }
         ]
       },
@@ -1881,7 +2874,7 @@
             descripcion: "Plataformas clásico renovado para Nintendo DS.",
             imagenPortada: "https://nintenduo.com/wp-content/uploads/2026/11/compuesta_grad-1080p-nth-hero-webp.webp",
             imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnKJ-t2jI7w-YqZN1E4jHfIVyzLo6lMS9hfhV-dK5n7mAc_ndsDpLfoaI&s=10",
-            linkDescarga: "https://tu-link-descarga.com/nsmb-ds"
+            linkDescarga: "https://drive.google.com/drive/u/1/folders/1txkPl-x5qfPFQtLQ-7nH82x5rs7JOczv"
           }
         ]
       },
