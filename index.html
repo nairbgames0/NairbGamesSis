@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+   <link rel="icon" type="image/png" href="img/Logo1.png">
   <style>
     /* ==========================================================================
        1. VARIABLES DE COLOR Y ESTILO GAMER + NAVIDEÑO
@@ -1195,13 +1195,19 @@
     <section id="videos-guia" class="section-view">
       <h2 class="section-title">🎬 Videos de Guía e Instalación</h2>
       <div class="cards-grid-3">
-        <div class="info-card">
-          <iframe class="video-frame" src="https://www.youtube.com/embed/wJWVidQYqsk" allowfullscreen></iframe>
-          <h3>Cómo descargar y ejecutar el programa</h3>
-          <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.9rem;">
-            Guía paso a paso para descargar tu programa de la manera correcta y su ejecucion sin errores.
-          </p>
-        </div>
+<!-- Tarjeta informativa con video tutorial embebido -->
+<div class="info-card">
+  <!-- Reproductor de YouTube usando la ruta /embed/ y conservando tu clase .video-frame -->
+  <iframe class="video-frame" src="https://www.youtube.com/embed/3lBREKMvEh8" title="Guía del Emulador de consolas" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  
+  <!-- Título principal de la tarjeta (reemplázalo si necesitas cambiar el encabezado) -->
+  <h3>Cómo descargar y ejecutar el Emulador de consolas.</h3>
+  
+  <!-- Descripción breve con color atenuado desde tu variable CSS --text-muted -->
+  <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.9rem;">
+    Guía paso a paso para descargar tu programa de la manera correcta y su ejecucion sin errores.
+  </p>
+</div>
 
         <div class="info-card">
           <iframe class="video-frame" src="https://www.youtube.com/embed/ueERvSN70CY" allowfullscreen></iframe>
@@ -1211,13 +1217,39 @@
           </p>
         </div>
 
-        <div class="info-card">
-          <iframe class="video-frame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
-          <h3>Solución de errores comunes</h3>
-          <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.9rem;">
-            Todo lo que necesitas para que los juegos funcionen al 100%.
-          </p>
-        </div>
+<!-- Contenedor principal de la tarjeta informativa -->
+<div class="info-card">
+  <!-- Reproductor de YouTube convertido a /embed/ usando el ID del video (1VEeFouHjsw) -->
+  <iframe class="video-frame" src="https://www.youtube.com/embed/1VEeFouHjsw" title="Título del video tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  
+  <!-- Título principal de la tarjeta (reemplaza este texto por tu encabezado) -->
+  <h3>Video guia de Juegos con 2 partes o mas</h3>
+  
+  <!-- Descripción breve con tu estilo de texto atenuado -->
+  <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.9rem;">
+    Video guia de descarga y ejecucion de juegos con 2 partes o mas.
+  </p>
+
+  <!-- Marcador opcional para enlace de descarga directa (ej. archivo .rar, .7z, .chd o enlace externo) -->
+  <!-- <a href="URL_DE_DESCARGA_AQUI" class="btn-download" target="_blank" rel="noopener noreferrer">Descargar archivo</a> -->
+</div>
+
+
+<div class="info-card">
+  <!-- Reproductor de YouTube convertido a /embed/ usando el ID del video (1VEeFouHjsw) -->
+  <iframe class="video-frame" src="https://www.youtube.com/embed/YRM4KxUDPnE" title="Título del video tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  
+  <h3>Video guia de Uso o conexion de Mando</h3>
+  
+  <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.9rem;">
+    Video tutorial de uso de mandos para el emulador.
+  </p>
+
+  <!-- Marcador opcional para enlace de descarga directa (ej. archivo .rar, .7z, .chd o enlace externo) -->
+  <!-- <a href="URL_DE_DESCARGA_AQUI" class="btn-download" target="_blank" rel="noopener noreferrer">Descargar archivo</a> -->
+</div>
+
+
       </div>
     </section>
 
@@ -1398,11 +1430,6 @@
                 ⬇️ DESCARGAR JUEGO
               </a>
 
-              <!-- Si en el futuro quieres añadirle tutorial de YouTube a esta tarjeta, quita las marcas de comentario:
-              <a href="https://www.youtube.com/watch?v=TU_VIDEO_ID" target="_blank" rel="noopener noreferrer" class="btn-update-tutorial">
-                🎬 TUTORIAL DE INSTALACIÓN
-              </a>
-              -->
             </div>
           </div>
         </article>
@@ -2917,13 +2944,60 @@
         juegos: [
           {
             titulo: "Juegos populares de Nintendo Switch",
-            peso: "68.3 GB",
+            peso: "15.3 GB",
             descripcion: "Explora sin limites aventuras interminables.",
             imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROplrf5gYGSJZq-6dxUtnPQzQ1HWS_9yFYmjKadKDjZg&s=10",
             imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZIdVeasqQRpY5JiMezEtnHCYHvaUJCyLjY7CEc_r7zd0NEVdpdSw5J9L4&s=10",
             linkDescarga: "https://linkoficial.transfernow.net/pt/cld?utm_source=20260520c9mXoXPr"
-          }
-          
+          },
+        {
+            titulo: "WarioWare Get It Together",
+            peso: "1.3 GB",
+            descripcion: "Explora sin limites aventuras interminables.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoE_gcTSkX95o9z2z9QGyvr2jQEIZXdorkqHHE97RWKg&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3F5gcxpbl1aSoUkm8dfzZkwjnKdjK-VVeq7cT4-SlrA&s=10",
+            linkDescarga: "https://drive.google.com/file/d/1_i7N2o78xvaR2K6eF6fPpsIS2cdjmgZ2/view?usp=sharing"
+          },
+            {
+            titulo: "Sonic Racing CrossWorlds",
+            peso: "8 GB",
+            descripcion: "Explora sin limites aventuras interminables.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4f-K5XSk07uNFgkVK0gpm0OWhTI1nItHcGYqNd0-0wA&s=10",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyUCrsnWten-C8jFzQ0CC7lStZpbwApPMvA8sPEuPCXg&s=10",
+            linkDescarga: "https://drive.google.com/file/d/18j3WWZtl5tsDC8j8rLL-T8uBrFOTWIvC/view?usp=sharing"
+          },
+            {
+            titulo: "FIFA 23 Legacy Edition",
+            peso: "8 GB",
+            descripcion: "Explora sin limites aventuras interminables.",
+            imagenPortada: "https://www.juegosdigitalesbolivia.com/files/images/productos/1668213150-fifa-23-legacy-edition-nintendo-switch-0.jpg",
+            imagenPreview: "https://i.ytimg.com/vi/fXD7-czQdq8/maxresdefault.jpg",
+            linkDescarga: "htt"
+          },
+            {
+            titulo: "Ultra Street Fighter II",
+            peso: "2.7 GB",
+            descripcion: "Explora sin limites aventuras interminables.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxL-S5_LUCdPqRG_VLuAQ_ZK4JgJle1il8Bw5cplzGFwQd4t7WOIpks5et&s=10",
+            imagenPreview: "https://i.ytimg.com/vi/IS11GOUIiHg/maxresdefault.jpg",
+            linkDescarga: "https://drive.google.com/file/d/13q1ZmfEwzqujkjCRCqsN7CQuKftnCgk2/view?usp=sharing"
+          },
+            {
+            titulo: "Gigantosaurus Dino Kart",
+            peso: "1.2 GB",
+            descripcion: "Explora sin limites aventuras interminables.",
+            imagenPortada: "https://assets.nintendo.com/image/fetch/q_auto/f_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/d2194435187c46d8852f357c25fc64d6_1024",
+            imagenPreview: "https://assets.nintendo.com/image/upload/q_auto/f_auto/dpr_2.0/store/software/switch/70010000046745/16509a682ffb2a404a511916d288eb633623418429426e0442935d72df4eea7e",
+            linkDescarga: "https://drive.google.com/file/d/1BZAyC4sjUrHa3qgxCyV-pFcdN5RJ0rgD/view?usp=sharing"
+          },
+  {
+            titulo: "Animal Crossing New Horizons",
+            peso: "1.2 GB",
+            descripcion: "Explora sin limites aventuras interminables.",
+            imagenPortada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBrRS-TWsCGI0xfevufr3EOC6C_srPUuP-2uOzsdA6GQ&s",
+            imagenPreview: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx0qjXBORqk2p_stk8Kgwz4Rwney7e1Bjp_Fjc0GuUK5KeE1vj9gbvWMM&s=10",
+            linkDescarga: "https://drive.google.com/file/d/1fU84BJ4eganA0fQEOUFSz0D91K79KBXs/view?usp=sharing"
+          },
         ]
       },
       {
